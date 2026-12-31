@@ -1,0 +1,9 @@
+# Copy this file to settings.txt, put your own folders in, then: python setup.py
+# No spaces in PLAY and the export folders. MyDevKit-play must stand beside this project folder.
+PLAY=C:/Mods/MyDevKit-play
+GTA6=C:/games/GTA6/GTA6 Xbox
+GTA4=
+GTA4EXPORT=
+GTA5EXPORT=
+YANKTONEXPORT=
+GTA5=

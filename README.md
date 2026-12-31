@@ -14,9 +14,9 @@ Brings maps from **your own copies** of GTA IV and GTA V into **your own** GTA 6
 |---|---|
 | Windows 10 or 11 | |
 | Claude with Claude Code | the desktop app (Code tab) or the command line |
-| GTA 6 that starts from a `-play` folder | |
-| VISE, in `-play\bin` | loads the maps |
-| s21carloader, in `-play\mods` | the Map Maker reads your game through its `s21build.exe` |
+| GTA 6 that starts from a `MyDevKit-play` folder | |
+| VISE, in `MyDevKit-play\bin` | loads the maps |
+| s21carloader, in `MyDevKit-play\mods` | the Map Maker reads your game through its `s21build.exe` |
 | GTA IV, for Liberty City | your own copy |
 | GTA V, for Los Santos, North Yankton, Cayo Perico | your own copy, the older PC version (Legacy) |
 | OpenIV | to extract the map files |
@@ -28,7 +28,7 @@ None of these are included. Get each one from its own maker.
 
 ## How to start
 
-1. Download this folder and put it **next to** your `MyDevKit-play` folder, like this:
+1. Download this folder and put it **next to** your `-play` folder, like this:
    ```
    C:\Mods\-play
    C:\Mods\LCKMapMaker

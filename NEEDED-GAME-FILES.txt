@@ -1,0 +1,17 @@
+WHAT IS NOT IN HERE, AND WHERE IT COMES FROM
+Everything in this list belongs to Rockstar Games. Take it from your own games. Never put it into a copy of this project that you share.
+
+1. YOUR EXPORTS from GTA IV and GTA V: see README.md. They stay in folders of their own (settings.txt says where).
+
+2. research/stock: files out of your own GTA 6. Two are needed to finish any map:
+     bash get_stock.sh <path of openrage.exe>
+   puts them there:
+     research/stock/vis/s14_e03.#typ                          (pattern for the list of our own tiles)
+     research/stock/vise/000876_f59d1ba2bccabfad.#map         (pattern for a map file)
+   The other scripts that name research/stock (bn, frag, slot, ter, isl, minimap_raw ...) were for finding things out. They are not needed to
+   build a map with our own tiles. When one is needed, take the file out with OpenRage: "openrage find <name>", then "openrage extract".
+
+3. research/gta4: only for Liberty City. Copy "common" and "pc" out of your GTA IV folder, only the text lists (.ide .ipl .wpl .dat).
+
+4. The far-away and pause map pictures (minimap4-7) are made from your own files too; the pause map tiles that hold a piece of GTA 6's own map
+   have to be made on your PC.

@@ -1,0 +1,843 @@
+PROJECT MAP PORTER - the working notes of the Map Maker (first owner: December 2026)
+Read CLAUDE.md first. "The user", "me" and "confirmed in game" mean the first owner; <GTA4>, <GTA5EXPORT>, <PLAY> ... are the folders of settings.txt.
+Folders and old builds named here that you do not have were never handed on (they held game files). Newest entries are in the upper half.
+Last updated: 30 Dec 2026
+
+WHERE IT STANDS
+  [done]  1. One Broker building visible in game, every wall panel there (confirmed by me in game, 26 Dec 2026)
+  [done]  2. Solid (confirmed by me in game, 26 Dec 2026): test9
+  [done]  3. The whole Broker block visible, can be spawned anywhere (confirmed by me in game, 26 Dec 2026): test11. NOT SOLID as a prop: I walk through it.
+  [done]  4a. The block OFFSHORE loads by itself over the zombie island (confirmed by me in game, 26 Dec 2026): test12. Not solid: cause found.
+  [done]  4b. The same, SOLID: test13. Walls, ground and roofs all hold (confirmed by me in game, 26 Dec 2026). The block stands a bit low, near tall buildings.
+  [done]  5a. BROKER PART 1: test14, over the zombie island. Loads and is SOLID EVERYWHERE (confirmed by me in game, 26 Dec 2026). But parts turned invisible.
+  [done]  5a2. The same part, test15: moved to the FUTURISTIC CITY, real textures. NOTHING VANISHES (confirmed by me in game, 26 Dec 2026).
+  [done]  5b. BROKER PART 2, the north (740 x 550 m, 0.38 of Broker's 1.02 km2): on its own hidden island in the open sea.
+          test16: loads cleanly, full detail everywhere (confirmed by me in game, 27 Dec 2026), but not solid, and trees came through the ground.
+          test17: the same part 33 m higher and solid by the terrain's own files. CONFIRMED SOLID by me in game, 27 Dec 2026.
+          test18: ALL OF BROKER, north and south in one piece. CONFIRMED by me in game, 27 Dec 2026: all solid, 95 percent, drove all over, only small flickers.
+  [failed] 6a. QUEENS, FIRST PIECE (q2): the files loaded, but NO TILE WAS PLACED (vise.log, run of 27 Dec 02:05). VISE refused the .zmap. What I found solid was Broker's north end.
+  [done]  6b. ALL OF QUEENS (q3), 105 tiles with the airport, placed by a script of our own.
+          Test 1 (27 Dec, 02:47): shows in game and is SOLID (confirmed by me), but NOT IN ONE PIECE: every tile too high or too low, many there 3 times.
+          Cause: the game puts an object's LOWEST POINT at the height asked for, not its zero (20 tiles measured, fits within 5 mm). Script fixed. Test 2: IN ONE PIECE, SOLID, high quality everywhere, "exact same as GTA 4"
+          (confirmed by me in game, 27 Dec 2026). One gap in the ground found, leaving Broker into Dukes: world 1478.28 -6468.88 143.53.
+  [done]  6c. THE BRONX, AND THE ENDS OF BROKER (q4), 229 tiles with Queens. CONFIRMED by me in game, 27 Dec 2026: solid, "its all perfect".
+  [done]  6d. ALGONQUIN WITH HAPPINESS ISLAND (q5), 516 tiles with all of the above. CONFIRMED by me in game, 27 Dec 2026: solid, "really impressive".
+          Log: 609 tiles stood, every one 0.000 m off, 0.5 s each, nothing failed.
+  [done]  6e. ALDERNEY WITH THE ROAD TUNNEL (q6): ALL OF LIBERTY CITY, 805 tiles. CONFIRMED by me in game, 27 Dec 2026: "solid".
+          Log: 735 tiles stood, all in place; one never came (lckn_k_10_07, a single stray triangle, left out now).
+  [done]  6f. SKYLINE (q7). CONFIRMED by me in game, 27 Dec 2026: "the skyline is fine".
+  [done]  6g. NEW GROUND IN BROKER (test19). CONFIRMED by me in game, 27 Dec 2026: the ground is fine, no dirt effect any more.
+  [failed] 6h. THE CITY ON THE PAUSE MAP, first version (minimap1): only the three squares in the north west of Alderney showed. Colours right, marking and fast travel worked (me in game, 27 Dec 2026).
+  [half]  6i. SECOND VERSION (minimap2) with menu v283: THE WHOLE CITY SHOWED, marks and fast travel work all over it, but in water colours ("like an underwater city") and gone when zoomed out (me in game, 27 Dec 2026).
+  [TEST]  6j. THIRD VERSION (minimap3) with menu v284: real land and road files, the menu tells the map about them. NOT YET TESTED IN GAME: run minimap3\INSTALL.ps1.
+  [done]  7a. COURT HOLE AND SWING SETS (q8). CONFIRMED by me in game, 27 Dec 2026.
+          The hole in the basketball court (world 1600 -7374): the worn concrete there is a see-through piece in GTA IV, and I skip those. Now drawn and solid.
+          Same kind of hole mended in Queens (broken pavement with pipes, world 2109 -6388). Whole city scanned (pics/glue_holes.txt): about 20 other enclosed spots over 1.5 m2 are left as they are; by their picture names they are dirt, leaves or stains, not looked at one by one.
+          Swing set (GB_park_old_swing) at all 18 of its places, solid, standing still, no launch. By the court: world 1575 -7340 and 1585 -7340.
+  [done]  7b. THE BROKER SAFEHOUSE INTERIOR (shitholesave, tile lcki_00, folder w2, 15.8 MB). Installed 27 Dec 2026 with 7a (1,175 models). CONFIRMED by me in game, 27 Dec 2026: a tiny bit dark, but fine with the flashlight.
+          Street door: world 1260 -7353 129, up the stairs, the flat is at z 133.4. All 52 parts. Both doors stand OPEN (they cannot move). The far stand-in rom_LOD and the clear sheets of dirt are left out.
+          Checked: research/walk.py walks a person from the street to every room on the solid shapes.
+          FOUND: parts inside an interior keep their own turn the RIGHT way round, only the whole's is reversed (MapCore.cs ReadWpl). The Alderney tunnel (built before) has its cones and water barriers turned a little wrong; right if n* is built again.
+          MAY BE DARK: GTA IV lights it with lamps (2dfx in the .ide), we have none. GRAPHICS::DRAW_LIGHT_WITH_RANGE exists (handler 3c07a90) but its arguments are not proven: not used.
+          New slots words: "indoors <name>" (only an interior's parts), "open <door> <degrees>". Tools: research/glue.py + tools/glue.exe (skipped ground), research/rooms.py <name> (an interior's parts, what is missing), research/walk.py.
+          Way back: game closed, delete lcki_00.zdr, copy q8/before/ (own.txt, types file, script) back. q7 = without all of 7. old/ has the older sources and programs.
+  THE PROJECT FOLDER is Desktop\LCKMapMaker (I moved it there, 27 Dec 2026).
+  [DONE]  8a. GTA V'S NORTH YANKTON (y3). User in game, 27 Dec 2026: "looks really really good", but the cash depot and vault were not seen, and props were missing.
+  [DONE]  8b. NORTH YANKTON WITH THE PROPS AND THE DEPOT (y5). User in game, 27 Dec 2026: the depot is there, one wall missing inside.
+  [DONE]  8c. THE MISSING WALL and the own menu page. User in game, 27 Dec 2026: "the depot is fine, everything looks great in North Yankton, no problems".
+  [DONE]  9.  LOS SANTOS, sea test 2: the place in the WEST is safe (corner 3 not seen in the log). See LOS SANTOS below.
+  [DONE]  9a. LOS SANTOS, FIRST DISTRICT WITH PROPS, STRIP CLUB AND AUNT'S HOUSE INSIDE (ls3): 104 tiles, 1.1 GB. User in game, 27 Dec 2026: "the interiors worked out great all solid no flickering". Reported: open shop windows, lights lying on the ground, two holes.
+  [DONE]  9b. LOS SANTOS, THIRD BUILD: real road pictures, all props, lights upright, shop fronts shut, holes filled. 105 tiles, 1.3 GB. Seen by the user in game 27 Dec 2026. Only complaint: leaves are big messy balls; wants no leaves and no bushes, the trees themselves are fine.
+  [DONE]  9c. LOS SANTOS WITH DOWNTOWN (fourth build): 193 tiles, 2.4 GB, no leaf balls, no bushes. User, 28 Dec 2026: "downtown is solid, looking really good".
+  [DONE]  9d. LOS SANTOS WITH HOLLYWOOD (sixth build): 293 tiles, 3.6 GB, with the 22 db_apart apartment houses. User, 28 Dec 2026: "all loading solid no issues anywhere".
+  [DONE]  9e. LOS SANTOS WITH ROCKFORD HILLS (seventh build): 439 tiles, 4.8 GB of files. User, 28 Dec 2026: "all loading solid no issues anywhere".
+  [TEST]  9f. MICHAEL'S HOUSE INSIDE (eighth build): 440 tiles. User was inside 28 Dec 2026 (log), reported: gate locked, game crashed (graphics card hang, see CRASH). Now with both gates open, sofa and dining chairs; installed 28 Dec 2026, NOT YET TESTED IN GAME.
+  [SEEN]  9g. THE STRIP ss1 (ninth build, 479 tiles): user was there 28 Dec 2026 12:51 (no crash in the log), reported only the missing Burton blocks.
+  [DONE]  9h. BURTON bt1 WITH LOS SANTOS CUSTOMS (tenth build): 478 tiles. User: "BURTON IS SOLID" (28 Dec 2026).
+  [DONE]  9i. LITTLE SEOUL kt1 (eleventh build): 524 tiles, 6.04 GB. User: "LITTLE SEOUL IS SOLID" (28 Dec 2026).
+  [DONE]  9j. VESPUCCI vb_ (twelfth build): 670 tiles, 7.2 GB: beach, pier, canals, marina, rocks. Installed 28 Dec 2026, User: "VESPUCCI IS SOLID" (28 Dec 2026). All checks passed: 670 good, 33 drives, WRONG 0, rooms, hole search.
+    BUILD: bash research/build9.sh [pieces], then research/joinls.sh. ls9a..ls9h, tiles lckl_ya*..lckl_yh*, edges 6a 6b 8a 8c 8d (6f = Michael's, only for the rule below).
+    CLOSED WITH DARK GLASS: clothes store (ls8/panes.txt), barber, tattoo. The glass follows the edge of the floor inside: research/ringpanes.py. Under the liquor store and Floyd's house the floor was filled (ls9/ground.txt).
+    NEW RULE (source/Gta5.cs, Unseen and Near): stand-ins GTA V never shows are left out. Marks of a placement: bit 23 only in shadows, 25 only in reflections, 27 only in water, 29 only in mirrors; bit 11 in the type list = only throws a shadow (111 kinds). They were the dark balls on poles by the canals (vb_ca_prop_tree_reflprox_*). Districts not built again since still carry a few of them; they go with the next rebuild.
+    OPEN, next districts missing: north of the pier and the boardwalk (world x -13888..-13309, y 938..1280), road behind the north beach (x -14190..-13960, y 1283..1650), south and east edge (x -13290..-12850, y -60..560). Pier end and beach go into the sea, that is right.
+    NOT IN THE EXPORT: v_trevors (Floyd's flat = Trevor's safehouse in the city, world -13353 482 10), about 10 small kinds without a name.
+    TOOLS: research/whatat.py x y z r = which model has something at a place. research/holeshape.py = shape of a hole.
+    WAY BACK: old/ls3_524 (install + scripts), program old/recipes/LCKMapMaker_524.exe, source old/recipes/Gta5_524.cs.
+  [DONE]  9k. DEL PERRO sm_ (thirteenth build): 705 tiles, 8.0 GB: pier with the big wheel, coaster, beach car park, shopping street, freeway tunnels, subway entrance, hills up to world y 1930, the yacht off the beach. Installed 28 Dec 2026, User: "DEL PERRO IS SOLID" (28 Dec 2026). Checks passed: 705 good, 41 drives, WRONG 0, rooms, hole search (what is left lies under water, plus spots under 1 m2).
+    BUILD: bash research/build10.sh [pieces], then research/joinls.sh. Most of it falls in old pieces (6a 6b 6d 8d 9a 9b 9g 9h). New: ls10a coast road, ls10b yacht, ls10c last crossroads in the west (tiles lckl_ra* lckl_rb* lckl_rc*).
+    NEW WORD "put <model> x y z" in head.txt: a thing GTA V's scripts place, standing straight. Used in ls9/head.txt for the big wheel (16 cabins, radius 15.3 m). The wheel does not turn.
+    FIXED in Gta5.cs: "the colour picture is also the bump map" makes a material disappear only for overlays (group 2) now. Before, solid surfaces went too: the paving of the shopping street, and in older districts a bridge wall (hw1_10_bridge01), roofs, car park signs, two tram stops. They come back when those districts are built again; then take out own ground fills there with truefills.py.
+    LEFT OUT: sm_22_rcoaster_neon (night glow, a green sheet by day), sm_15_bldgraf1 (mission graffiti), ferris_finale_anim.
+    CLOSED: clothes store (glass along the floor's edge, the same lines in ls6, ls8 and ls9/panes.txt: each piece takes its own), liquor store door, subway landing, floor under the tower (ls6/ground.txt).
+    WEST EDGE: tiles reach world x -14454. Tested safe in game only to -14400.
+    TOOLS: research/under5.py x y = every GTA V surface at a place; research/floors.py = heights of our solid ground; research/truefills.py = own fills that lie double with a new district's real ground.
+    WAY BACK: old/ls3_670 (install + scripts), old/recipes/*_670.*.
+  [TEST]  9l. THE HILLS ch2_ + FRANKLIN'S HOUSE INSIDE (fourteenth build): 1216 tiles, 10.5 GB: observatory, Vinewood sign, lake, the houses on the hills, the ranch. GTA V x -1870..1586, y 508..2236 = world y 2508..4236. Installed 28 Dec 2026, WAITS FOR THE USER'S TEST. Checks: 1216 good, 61 drives (20 new), WRONG 0, rooms (Franklin worst 0.30 m), hole search in ten areas: nothing real left.
+    BUILD: bash research/build11.sh [pieces] (a..v = ls11a..ls11v, tiles lckl_pa..lckl_pv; edge pieces 5c 5d 6d 6e 6f 7b again), then research/joinls.sh. About 4 minutes for all 28 pieces.
+    LEFT OUT: files that begin with hei_ or apa_ (whole second copies of the same place: heists, apartments), party, boombox, linvader, des_stilthouse_imap. "name(1).ext" copies from OpenIV are ignored by the program now (Gta5.cs, research/v5.py).
+    FRANKLIN: li4/slots.txt, tile lckl_i_franklin, inside v_int_24 (v_franklinshouse). Versions used: franklin_settled, bong_and_wine, unlocked (garden doors open), progress_tux, progress_tshirt. No front door stands in the way. BUILD: EXPORT5=<GTA5EXPORT> bash research/city5.sh li4 -27 33 500 560 -12200 2000 0
+      Front door (stands open: "open v_ilev_fh_frontdoor 95"), stool, side table and lamp came with 9m.
+    CLOSED: the ranch's front door with dark glass (its inside v_ranch is not exported), ls11/panes.txt.
+    STILT HOUSE: whole since 9m. GTA V's normal state is the map file des_stilthouse_imapstart (it was in the export, I had skipped it as a mission state); skipped now: des_stilthouse_rebuild, des_stilthouse_imapend.
+    KNOWN: the hills' ground mixes up to four pictures softly in GTA V; here each triangle takes the strongest one, so grass and earth meet with hard edges.
+    TOOLS: research/tools/bare.exe <tiles> x0 x1 y0 y1 cell = places with no solid ground seen from above (2 s for all the hills). ls3/fall_hills.sh 1|2: a hole search sees only 102 m of height, holes right at the top or bottom of its slice are false.
+    OPEN: gap of 2.6 m2 at world (-10886, 2622), on the outer east edge: goes when the east is built.
+    WAY BACK: old/ls3_705 (install + scripts), program old/recipes/LCKMapMaker_705.exe, recipes old/recipes/*_705.*.
+  [crash] 9m. THE FAR VIEW + stilt house whole + Franklin's door and stool (fifteenth build): 1216 tiles + 259 far-away blocks (lckz_ls_* city, lckz_lh_* hills; 94 MB in all). Installed 28 Dec 2026, CRASHED THE GAME TWICE (17:31, 17:33): too many script objects, see LIMIT OF OBJECTS in 9n. The far view of 9n replaces it. Checks: 1475 good, 61 drives, WRONG 0 (also: each block hidden exactly when all its tiles are up), rooms.
+    WHAT: GTA V's own coarse blocks (placements of level 2; models lie in .ydd files, read since this build). Not solid, 1 m lower than the city and 0.4 m inside the real walls, so near and far do not flicker. All stand when I am within 2.5 km, about 40 s after arriving.
+    BUILD: bash research/joinls.sh ; python research/sky5.py 192 3 288 (cells: 192 m in the city, 288 m in the hills; writes lsk1..3 and ls3/cells.txt) ; for n in 1 2 3: EXPORT5=<GTA5EXPORT> bash research/city5.sh lsk$n $(cat lsk$n/box.txt) -12200 2000 0 ; bash research/joinls.sh again.
+    (The BUILD line above is the old way: since 9n it is sky5.py 3.)
+    IN THE PROGRAM: slots word "skyline 2 2" = placements of level 2 to 2 (1 one building, 2 a block, 3 a quarter, 4 a district). Old tiles come out byte for byte the same.
+    SCRIPT: ROOM 1400 (1300 of tiles as before + the far view), 4 far blocks loading at a time (research/mksantos.py).
+    PICTURES as the game shows it: python research/mkmix.py <folder> x y, then research/sheet.py.
+    NOT PROVEN: up to about 490 objects standing at once in the hills (before: about 120). If things go missing there: bigger cells.
+    WAY BACK: old/ls3_1216 (without far view) or old/ls3_705; program old/recipes/LCKMapMaker_1216.exe, old/recipes/*_1216.*.
+  [DONE]  9n. THE AIRPORT ap1_ + A FAR VIEW OF 104 BLOCKS + A LIMIT ON OBJECTS (sixteenth build): 1492 tiles + 104 far blocks. Installed 28 Dec 2026. USER, same day: "AIRPORT IS SOLID"; no crash in that session.
+    LIMIT OF OBJECTS (the crash of 28 Dec, 17:31 and 17:33, old/crash_1228_b): 0x80000003 at game +0xcb5a5b = the game's own stop when its list for objects made by scripts is full (pool 0xef7129cb = CScriptEntityExtension; its free list ends in 0x1fffe).
+      About 400 of our objects stood then (259 of them the far view of 9m). The exact size is not known. The script now has MOST = 300, far view and all (research/mksantos.py). NEVER MORE THAN THAT; other scripts and the menu use the same list.
+      The setting heap_nonuniform in options.ini had nothing to do with these two crashes. It is back to "default" (28 Dec). The black car crash of 16:07 is another thing (graphics card) and is NOT solved; gpu_debug stays on.
+    WHERE: GTA V x -2062..-430, y -3620..-2084 = world x -14262..-12630, y -1620..-84. Pieces ls12a..ls12p (tiles lckl_qa*..lckl_qp*), ls12q = the strip between Vespucci's south and downtown with the freeway (lckl_qq*). Settings ls12/head.txt, panes.txt, ground.txt.
+    BUILD: bash research/build12.sh (2 minutes; 9f = Vespucci's south edge, uses ls9/) ; bash research/joinls.sh ; python research/sky5.py 3 ; for n in 1 2 3: EXPORT5=<GTA5EXPORT> bash research/city5.sh lsk$n $(cat lsk$n/box.txt) -12200 2000 0 ; bash research/joinls.sh again.
+    FAR VIEW: sky5.py starts with blocks of 768 m and cuts them in four until all tiles of a block stand whenever you are in it (else its simple walls would stay in the rooms). 104 blocks; it refuses more than 120.
+    INSIDE: both subway stations and the tunnel building are built in. Los Santos Customs (v_carmod) and the hangar (v_hanger) were not in the export: the garage door has dark glass (last line of ls9/panes.txt).
+    ROAD: the freeway from downtown goes OVER the airport to the docks (as in GTA V) and ends in the air at the bridge there. No road leads down to the airport until the docks are built. The outer ramps of that bridge have a gap of 40 m: GTA V's own.
+    Menu before: bin\mydevkit-before-v288.exe.
+    GO THERE: menu v288 > Teleport > Go to Los Santos Airport = (-13236, -443, 12.94), the apron.
+    CHECKED: files 0 bad | ray test 1596 of 1596 | drives: all but trips down from the freeway | holes in ten windows: only the outer edge and the sea bed | rooms walk well | pretend game 0 wrong, at most 300 objects at once.
+    OPEN: 7 m2 at world (-12784, -225), under the freeway's end: goes with the docks.
+    SEA TEST script taken out of bin\scripts (old/lckmap_seatest.luau): its piece no. 1 would hang beside the airport.
+    WAY BACK: old/ls3_1475 (hills and old far view, has the crash) or old/ls3_1216 (hills without far view). Recipes old/recipes/*_1475.*.
+  [DONE]  9o. THE DOCKS AND THE EAST po1_ id1_ id2_ (seventeenth build): 1947 tiles + 135 far blocks. Installed 28 Dec 2026, 19:40. USER, same day: "DOCKS ARE SOLID", no crashes; one stray ship, see 9p.
+    WHERE: GTA V x -430..1870, y -3710..28 (docks, Elysian Island, Cypress Flats, El Burro Heights, La Mesa, Mirror Park, big bridge). Pieces ls13a..ls13z, ls13 0 (tiles lckl_o*). Settings ls13/head.txt, panes.txt (17 shut doors, made by ls13/mkpanes.py), plots.txt (temporary ground, made by ls13/mkplots.py).
+    BUILD: JOBS=4 bash research/build13.sh [pieces] (all 27: 6 minutes) ; the old edges e2a e2b e2d e4b e4d e5b e11v the same way (their recipes: python ls13/edge.py ls2a ...) ; bash research/joinls.sh ; far view as in 9n ; joinls.sh again.
+    HANGAR (Devin Weston, ap1_01_b): its big door was missing. Now a solid wall of its own material: two "patch" lines in ls12/head.txt (new word: patch <model> <picture> x0 y0 x1 y1 z0 z1 u0 u1 v0 v1).
+    PROGRAM: Gta5.cs and v5.py pass over .ymap/.ytyp files that do not begin with RSC (id2_17 comes out of OpenIV in another form; it is one tiny block).
+    ROADS THAT CAN BE DRIVEN (25 of 29 test drives, ls13/drives.txt; the other 4 need the airport road): airport freeway - big bridge - docks - terminal; docks - city; Cypress - La Mesa - Mirror Park - casino; El Burro; Olympic freeway.
+    STILL NO ROAD DOWN TO THE AIRPORT: the ground between the airport and downtown, with the arena and the lower roads (GTA V x -760..-150, y -2150..-1720), is the stadium quarter sp1_. NOT IN THE EXPORT.
+    MISSING FROM THE EXPORT (names found with research/unhash.py): sp1_ (above) ; lf_house_01_ .. lf_house_20_ with lf_house_01d_ .. = about 40 houses of Mirror Park ; p_oil_pjack_01_s, _02_s, _03_s, p_oil_pjack_03_frg_s = 27 oil pumps.
+      The pits of those houses are filled with flat ground for now. WHEN THE HOUSES ARE THERE: empty ls13/plots.txt, rebuild c d i j g and e b a m v, search holes again (ls3/fall_dock.sh d13 d14 d15).
+    INSIDES not in the export, shut with doors or dark glass: gun shop, slaughterhouse, foundry, Lester, tattoo, fire station, lockup, liquor, petrol station shop, barber, dock control, warehouse. BUILT IN (word "inside" = the parts of that inside ARE taken; it must be the beginning of the .ytyp file's name): tunnels id1_11, id2_21_a, warehouse po1_08, railway tunnel sc1_rd_inttunshort (in e2d). The older word sc1_rd_inttun never matched: the tunnels sc1_rd_interior_sc1_rd_inttun1, 2, 3 (GTA V x 300..570, y -2030..-1890) are therefore NOT in the city yet.
+    FAR VIEW: 135 blocks (sky5.py may now make 150); with MOST = 300 about 165 near tiles can stand.
+    NEW TOOLS: research/views.py <views> <out.png> <name> [reach] (fast pictures) ; research/unhash.py (names of missing things) ; ls13/slice.py (floor plan cuts) ; tests: ls13/drives.txt, ls3/fall_dock.sh, ls3/fall_edge.sh.
+    CHECKED: files 0 bad | ray test 2082 of 2082 | holes: docks windows only cracks and the sea bed, seam (ls3/fall_edge.sh) 0 | drives 25 of 29 | script checker 0 errors | pretend game 0 wrong, at most 300 objects at once. DO NOT run joinls.sh while rayls.sh runs: it empties the folder (then: delete the results without the word "wrong:" in old/ray and run rayls.sh again).
+    WAY BACK: game closed, old/ls3_1596 (= the sixteenth build, whole). Recipes old/recipes/*_1596.*.
+  [DONE]  9p. THE STADIUM QUARTER sp1_, THE MIRROR PARK HOUSES lf_house_, THE OIL PUMPS p_oil_pjack (eighteenth build): 1966 tiles + 135 far blocks. Installed 28 Dec 2026, 20:21, USER, same day: drove all over, "only 2 issues I found anywhere": power lines/towers and crane arms missing, see 9q. No crash, no ship reported.
+    ROAD TO THE AIRPORT: there now, from downtown, the docks and Little Seoul (10 of 10 test drives, ls14/drives.txt).
+    WHERE: sp1_ = GTA V x -1014..99, y -2237..-1358. No new pieces: it fills the 19 empty tiles between the airport and the city, in pieces e2a e2b e2c e8c e9f e12q e12d and l m; houses in a b, pumps in o k i m e2b.
+    BUILD: python ls14/edge.py ls2a ls2b ls2c ls8c ls9f ls12q ls12d (their recipes; first copies in ls14/edge/, ground to put back in ls14/back.txt, made by ls14/refill.py) ; JOBS=4 bash research/build13.sh e2a e2b e2c e8c e9f e12q e12d l m a b o k i ; far view and joinls.sh as in 9n.
+      DO NOT build 9f, 8c, 2c, q or d with research/build12.sh any more: it would write their old recipes. ls13/edge.py ls2a or ls2b likewise.
+    ARENA: the closed state (sp1_10_fake_interior); the open one (sp1_10_real_interior) is in the skip list.
+    SALVAGE YARD (v_recycle, inside not in the export): shut all round, has a plain floor. ls13/plots.txt now holds only the few pits left under the houses.
+    THE SHIP: user, 28 Dec: a container ship stood in the docks' toll booth, moved when hit with a car, then went away. No tile of ours moved (log: all 0.000 m off) and no ship of GTA V stands there: taken to be one of GTA 6's own, sailing where our land is (not proven).
+      The script now calls VEHICLE::SET_RANDOM_BOATS(false) within 2500 m of the city, every 10 s, and true again when you leave (research/mksantos.py, function boats). Log line: "the game's own boats are off here". If a ship comes back in spite of it: look at that line first.
+    TOOLS: ls14/ways.py and ls14/path.py (by which opening one gets into a hall) ; ls3/fall_stad.sh (hole windows p1..p5).
+    CHECKED: files 0 bad | ray test 2101 of 2101 | drives 39 of 39 (ls13/drives.txt and ls14/drives.txt) | holes: stadium, Mirror Park and seam windows only hairline cracks | script checker 0 errors | pretend game 0 wrong, at most 300 objects at once, boats off and on again.
+    WAY BACK: game closed, old/ls3_2082 (= the seventeenth build, whole). Recipes old/recipes/*_2082.*.
+  [DONE]  9q. POWER LINES, PYLONS, CRANE ARMS + THE NEAR HALF OF THE COAST ch1_ (nineteenth build): 2148 tiles + 148 far blocks, 17.3 GB. Installed 28 Dec 2026, 22:17. USER, same day: "game is fine" (coast and west edge not visited yet).
+    WHY THEY WERE MISSING: 1. steel lattice (pylons, dock cranes, masts, billboard frames, derricks, 39 kinds): the program took the model's simpler second look, where the lattice is a see-through picture on a flat sheet, and those sheets are left out.
+      Gta5.cs Second() now keeps the finest look when the second has more see-through sheets. 2. wires (shader "cable"): they are pairs of points without thickness; Tube() makes three-sided tubes of them (picture lck_wire). WIRES ARE SEEN ONLY, NOT SOLID; the steel is solid.
+      Every tile was built again for this (li1..li4 not, nothing there needs it).
+    COAST: GTA V x -2350..-1390, y -68..2332 (Pacific Bluffs, the ridge with the petrol station, the college, the vineyards). Pieces ch1..ch6 (folders ls161..ls166, settings ls16/, tiles lckl_c1..c6). ch5 and ch6 are one tile row more, for ground that reaches over the cut.
+    THE REST OF THE COAST (x -3840..-2350: Banham Canyon, Chumash) WAITS: the user died after 58 s at world x -16443, lived at -14400. The edge is somewhere between. Nothing may stand beyond it.
+      EDGE FINDER in the script (mksantos.py, function edge): west of x -14380 a line in vise.log every 3 s "west edge: alive at x y, N s out", and "west edge: YOU DIED at ...". Read these after the next test, then decide how far the coast can go.
+    SCRIPT SIZE: a script of more than 262144 bytes is not started. The list is now packed (no spaces, "lckl_" left out and put back at the start): 214 KB. mksantos.py stops when it gets too big. ALWAYS run the script checker: it is what found this.
+    PETROL STATION SHOP on the ridge: inside v_gasstation not in the export, front shut with dark glass (ls15/edge/ls11a.txt). Hole at world (-14163, 2985) between two hill pieces closed (ls16/ground.txt).
+    BUILD: JOBS=5 bash research/build13.sh ch1 ch2 ch3 ch4 ch5 ch6 (and eNN = any older folder lsNN again from its own slots.txt) ; joinls.sh ; far view as in 9n ; joinls.sh again. DO NOT use build11.sh/build12.sh for old pieces: they write old recipes.
+    TOOLS: ls15/really.py (solid ground that is nowhere in the new build) ; ls15/who.py (which model lost ground belongs to) ; ls15/gain.py ; ls3/fall_coast.sh (hole windows k0..k9; each has its own height slice: holes reported at the slice's top or bottom are false) ; ls16/drives.txt.
+    LOST ON PURPOSE: hidden shadow shapes of GTA V (names with shadow, proxy) are no longer solid; the real floors above them all are.
+    CHECKED: files 0 bad | ray test 2296 of 2296 | drives 143 of 144 (ap_from_vespucci fails in the older build too, at the same spot) | coast holes: only cracks | script checker 0 errors | pretend game 0 wrong, at most 300 objects at once, edge finder works.
+    WAY BACK: game closed, old/ls3_2101 (= the eighteenth build, whole). Program before: old/src_2101.
+    FIRST SESSION (28 Dec, 22:17-22:33, vise.log): user said "game is fine", no crash; was downtown, Mirror Park, docks, Hollywood, observatory. NOT on the new coast yet and not out west: coast untested, no "west edge" line.
+  [FAILED] 9r. SANDY SHORES, THE AIRFIELD, TREVOR'S TRAILER (one can walk in) AND THE LAND BETWEEN cs4_ cs6_ ch3_ v_int_26 (twentieth build): 3341 tiles + 215 far blocks, 22.5 GB. Installed 29 Dec 2026, 00:41. IN GAME: Los Santos and North Yankton INVISIBLE, cause and repair in 9r1.
+    WHERE: GTA V x up to 2738, y -356..4444, everything that did not stand yet. 90 pieces ls17_kaa.. (list ls17/pieces.txt, made by ls17/gen.py), tiles lckl_k??_*; Trevor's trailer inside = li5, tile lckl_i_trevor.
+    NEW RULE "share <file>" in recipes (MapCity.cs Mine, Square, Shared): things wider than 60 m go triangle by triangle into exactly the 96 m square they lie in, also across pieces; ls17/squares.txt lists the squares (s = built by this rule, o = older land). Without it ground was lost at the edges of pieces. Pieces with it: all ls17_k?? and the 15 in ls17/old.txt.
+      With the rule on, a small thing also stays in the square it stands in (before, `spread` could hand it to a neighbour that is thrown away: 151 of 2063 ground sheets and some props near the seam were lost that way).
+      research/same.sh <folders> proves that pieces without the rule come out exactly as before (49 of 49 tiles).
+    FAR VIEW: 215 blocks exist, at most 150 stand at once, the nearest first (SKY in mksantos.py; sky5.py 3 makes the blocks).
+    THE EMPTY STRIP: from GTA V (2020, 2590) the freeway to the north-east, (1985, 2988)-(2446, 2968) and (2358, 1170)-(2532, 1376): no model for it in any exported archive (the last piece there is ch3_rd2_rd1_05). Taken to be in cs5_ (country_05), NOT PROVEN. Closed for now with plain tarmac (ls17/fills.txt -> ls17/ground.txt).
+      ls17/sheetsin.py tells whether every sheet of ls17/ground.txt is in the joined tiles.
+      WHEN cs5_ IS EXPORTED: empty ls17/ground.txt of its dc_parking_tarmac lines, run ls17/gen.py again, build.
+    MISSING ROCKS: 22 desert rocks cs_x_rublrg cs_x_rubmed cs_x_rubsml cs_x_rubwee cs_x_array cs_x_weesmlb (cs_xref.ytyp), about 1,180 places. Asked the user for cs_x_.
+    ALAMO SEA: the export has no lake bed and no water; the shore drops to the game's own sea.
+    SHOP FRONTS shut with dark glass: ls17/panes.txt (made by ls17/mkpanes.py). ls17/plots.txt: the doors of the 8 prison guard towers (ls17/towers.py), the east corner of the Route 68 row, the liquor store all round, floors in the towers and two in the old mine tunnel.
+      HOW THEY WERE FOUND: fall.exe's "closed ... roof over 100 %" lines are buildings without a floor. ALWAYS read them: research/shutin.py <fall logs> and ls17/round.py (looks out from the middle, is there a wall in every direction). Lines with roof over 0 % and ground on void.exe's map are only the end of the height slice.
+    BUILD: JOBS=5 bash ls17/build.sh [kaa ..] ; JOBS=4 bash research/build13.sh e11g .. (ls17/old.txt) ; joinls.sh ; python research/sky5.py 3 ; city5.sh for lsk1 lsk2 lsk3 ; joinls.sh ; checks ; bash ls17/final.sh (all checks side by side, then ls17/install.sh, which refuses unless every tile passed and the backup is right).
+    TOOLS: research/tools/void.exe <install> <list of tiles> <out> [cell] [fills] = every place without solid ground, and sheets to close them ; ls17/drives.sh (all test drives, four parts side by side) ; ls17/fall.sh (hole windows) ; script checker = python ../MyDevKit-play/bin/tools/validate-luau-scripts.py ls3/scripts/lckmap_santos.luau.
+    CHECKED: files 0 bad | ray test 3556 of 3556 | drives 236 of 237 (93 new ones all; ap_from_vespucci fails in older builds too) | ground: nothing over 5 m2 missing except the lake shore and the map's end | hole windows: only cracks, slice ends and the shut garage | script checker 0 errors | pretend game 81 ok, 0 wrong, at most 300 objects at once. NOT yet tested in game.
+    WAY BACK: game closed, old/ls3_2296 (= the nineteenth build, whole). Program before: old/src_2148.
+  [DONE]  9r1. THE SAME IN FEWER FILES (twenty-first build): 2025 tiles + 152 far blocks, 21.6 GB. Installed 29 Dec 2026, 02:12. CONFIRMED BY THE USER, same day: "Sandy Shores is solid", "Sandy Shores / Trevor's trailer is all fine". vise.log of that run: failures=0, zdr=573 free.
+    WHAT WENT WRONG IN THE TWENTIETH BUILD (user, 29 Dec 2026: "latest version turned all GTA 5 maps invisible, Liberty City is still there"). Two causes, both in bin/vise.log of that run:
+      1. LIMIT OF MODEL FILES: the game had no room left ("streaming pool headroom: zdr=0/172000 free [LOW]", "failures=806"). It takes 4,097 .zdr of ours, ALL MAPS TOGETHER; 4,903 were offered. Files enter by the alphabet of the folders: queens (Liberty City), santos, yankton. So the end of Los Santos and all of North Yankton were refused.
+      2. LIMIT OF WORK: VISE stops a script for good when one tick takes more than 120000 steps ("Luau execution budget exceeded"). The Los Santos script tried the unknown models again and again in one tick and was stopped: no Los Santos at all.
+    REPAIR 1, BUNDLES: neighbouring 96 m squares stand together in one tile of 192 x 192 or 192 x 96 m, where they are under 30 MB together. research/bundle.py (what and why in its head), list research/bundles_by_piece.txt. research/city5.sh puts them into every recipe by itself. Done for ls11 (hills), ls12 (airport), ls16 (coast), ls17 (Sandy Shores). Recipes as they were: old/bundle_before.
+      573 files are free with this build (3,524 of 4,097). Still to win if room is needed again: the docks ls13 (about 140), Liberty City (never touched so far).
+      Same solid shape: research/tools/area.exe <old> <new> <name start> (area per 24 m square), lost.exe (which triangles). A few triangles less = things that stood twice at a seam.
+    REPAIR 2, THE SCRIPT: knows two sizes of tile (hw, hh), weighs only tiles nearer than FAR, stops after 6 models a tick that cannot be started. At most 23,704 steps in a tick now (the twentieth: 109,978 in normal driving, 1,725,924 when no model is known).
+    NEW CHECKS: research/slots.sh <install> (all maps together, 300 files must stay free; ls17/final.sh and install.sh refuse without it) ; research/test_ls.py counts the steps and plays the fault "the game knows none of the models".
+    FIRST THING TO READ after the user's test: "stream sync ... failures=" and "streaming pool headroom" in bin/vise.log.
+    CHECKED: files 0 bad | ray test 2177 of 2177 | drives 236 of 237 (ap_from_vespucci fails in older builds too) | solid area of the 135 pieces built again: 26,762,367 -> 26,762,300 m2 | hole windows as before | pretend game 84 ok, 0 wrong, at most 300 objects and 23,704 steps | script checker 0 errors | installed files compared one by one.
+    WAY BACK: game closed, bash ls17/restore.sh (old/ls3_2296 = the nineteenth build, whole; it was put back into the game on 29 Dec at 01:41 until this one was ready).
+  [TEST]  9r2. THE EAST SIDE cs5_: the real freeway, the coast highway with the railway, the power station, the quarry, the hills down to the sea (twenty-second build): 2098 tiles + 161 far blocks, 22.3 GB, 3,606 of 4,097 model files used by all maps. Installed 29 Dec 2026, 11:58, WAITS FOR THE USER'S TEST.
+    PROVEN: the missing freeway from GTA V (2020, 2590) on IS in cs5_ (exported by the user into <GTA5EXPORT>/cs6_). 1,862 of the makeshift sheets are gone, 17 small ones are still needed.
+    WHERE: 221 new squares, GTA V x 2546..3900, y 1180..3580. 16 new pieces ls17_m?? and 23 old ones built again (list ls17/again5.txt). Made by ls17/gen5.py write (squares.txt, pieces.txt, again5.txt).
+    THE CUT IN THE NORTH: y 3580. North of it stands only the rim of Humane Labs' ground, whose floor is not in cs5_. Cut squares (ls17/cut5.txt) stay in squares.txt as "s" but not in pieces.txt: then what hangs over is left out.
+    LEFT OUT: cs5_1_sea cs5_2_sea cs5_3_sea (sea bed, coral) and the Maze billboard graffiti.
+    NEW PIECES AND BUNDLES: build once without bundles, python research/bundle.py make <folders>, build again. ls17/join5.sh joins, makes the far view and the loading test; ls17/whole.py: is every square of every recipe really there?
+    CHECKED: files 0 bad | ray test 2259 of 2259 | drives 263 of 264 (27 new ones on the new roads all; ap_from_vespucci fails in older builds too) | hole windows: nothing real, only slice ends | pretend game 92 ok, 0 wrong, at most 300 objects and 24,704 steps | script checker 0 errors | 491 model files free. NOT yet tested in game.
+    Recipes before: old/cs5_before.
+  [TEST]  9r3. THE DESERT ROCKS cs_x_ (twenty-third build): 22 kinds, 1 to 9 m wide, solid, on all our desert and the hills round it. Installed 29 Dec 2026, 12:15, WAITS FOR THE USER'S TEST.
+    48 pieces built again (list ls17/again6.txt, found by ls17/rocks.py): bash research/rebundle.sh $(cat ls17/again6.txt). Same number of files as before (2,259), 491 still free.
+    ALSO MENDED: ls17_kdg had not been built again when the east side came: its old land lay double on the new land of ls17_kdh round (-9444, 3228), could flicker. Searched: no other old piece touches the new squares unbuilt.
+    RULE: ls13s (edge of the docks) now has "skip ch3_ hei_ch3_": the ch3_ hills were exported after it was built, and slices of them would hang over the edge. Take the rule out when ch3_ is added (9s).
+    CHECKED: files 0 bad | ray test 2259 of 2259 | drives 263 of 264 (ap_from_vespucci as before) | hole search nothing new | pretend game 92 ok, 0 wrong | 491 model files free. NOT yet tested in game.
+    Older ones whole: old/ls3_2259 = the twenty-second build, old/ls3_2177 = the twenty-first, confirmed in game.
+  GOAL SINCE 29 Dec 2026 (user): "fit all the map and keep it under the limit", at any pace. This replaces "nothing north of Sandy Shores". The black-car crash waits. The user exports whatever is asked for.
+    BUDGET: 4,097 model files, 1,347 are Liberty City + Yankton, Santos 2,361 (whole map), so 389 free; 300 stay free.
+    MISSING LAND (squares of 96 m, python ls17/rest.py): west ch1_ about 356, south-east ch3_ about 572 (both exported), the north cs1_ cs2_ cs3_ not exported, size not measured yet.
+    ORDER: 1. west (fits as it is) 2. bundle the older city pieces 3. south-east 4. north.
+  [TEST]  9s. THE WEST COAST ch1_ (twenty-fourth build): GTA V x -3502..-1198, y -548..3388, 32 new pieces ls17_n??, planned by ls17/gen6.py write (list ls17/again6w.txt). Recipes before: old/ch1_before.
+    With the two highway tunnels (ch1_roadsd ... tun1, tun2). Without sea bed and coral. First built without bundles, then research/bundle.py make, then again.
+    RESULT: 2,208 tiles + 169 far blocks = 2,377 files, 373 still free: the whole coast cost only 118 files (87 bundles; open land is about 3.6 MB a square). Installed 29 Dec 2026, 12:47, WAITS FOR THE USER'S TEST.
+    MENDED: research/packls.py half() was wrong west of x -14598 (Python's remainder of a negative Decimal is negative): the west is the first land there.
+    THE LAND ENDS at the north mouth of the second tunnel, GTA V (-2567, 3363). Both tunnels stand in the open until the north (cs1_ cs2_ cs3_) is there.
+    31 planned squares are open sea and have no tile, one (ls17_naw 03_01) has only bushes, its ground belongs to the tile next to it: listed in ls17/whole.py.
+    SHOPS SHUT WITH DARK GLASS: the ch1_ shops (bank, liquor, 24/7, clothes, gun, tattoo) had no floor behind their doors; ls17/mkpanes.py now takes ch1 too and knows v_tattoo. 19 new sheets.
+    CHECKED: files 0 bad | ray test 2377 of 2377 | drives 310 of 311 (47 new ones all; ap_from_vespucci as before) | walking windows: only small gaps at the waterline | pretend game 96 ok, 0 wrong | 373 model files free. NOT yet tested in game.
+    Older one whole: old/ls3_2259b = the twenty-third build.
+  [TEST]  9t. THE SOUTH-EAST ch3_ AND THE OLDER CITY COMBINED (twenty-fifth build): 454 new squares, GTA V x 1490..3506, y -2948..1276, 31 new pieces ls17_s?? (ls17/gen7.py write, list ls17/again7s.txt). Recipes before: old/ch3_before.
+    COMBINED: ls2 ls4 ls5 ls6 ls7 ls8 ls9 ls10 ls13 now have bundles too (research/bundle.py make; recipes before: old/bundle2_before). ls13s lost its "skip ch3_" rule again. The docks pieces ls13b d g i k o r s gained the ch3_ land at their edge.
+    ch3_'s sea bed is left out. Export complete but for one kind of prop (0x1bda49a3). No shops there.
+    INSTALLED 29 Dec 2026 13:58: 2052 files, 698 free. Not yet confirmed by the user. CHECKED: rays 2052 of 2052 | drives 93+27+47+34 | walking windows only slits and the waterline | loading test 100 ok, 0 wrong | script checker 0 errors.
+    BACKUPS: old/ls3_2052 = this build, whole; old/ls3_2377 = the twenty-fourth.
+  [done]  9u. THE NORTH cs1_ cs2_ cs3_ (twenty-sixth build; exported 29 Dec 2026 into <GTA5EXPORT>/cs1 cs2 CS3): 2,196 squares, GTA V x -3310..4274, y 2620..7708, 142 new pieces ls17_t?? and 35 old ones again (ls17/gen8.py write, list ls17/again8t.txt). Recipes before: old/north_before.
+    The 47 squares cut off at Humane Labs (ls17/cut5.txt) are open again: their ground is in the north's files.
+    SIXTEEN TUNNELS open (word "inside" in ls17/head.txt): 3 cs1_12, 6 cs1_railwyb, 3 cs2_roadsb, 4 cs3_railway. LEFT OUT: burnt petrol station and shot-up apartments in Paleto, the train crash (railing_end), the factory's mission rooms, the gates of Fort Zancudo, sea beds.
+    BIG PIECES: research/bundle.py big <folders> makes tiles up to 384 x 384 m. A tile's size comes out of the place of its middle (research/packls.py half; the same in mksantos.py, test_ls.py, tools/void.cs): raster of 192 m from -12630 / 1644; middle 96 m into a field = 192 long, on a field's edge = 384 long, else 96.
+    RAILWAY: cs1_railwyc_long_0.ymap is in a second format (PSIN, big-endian), which v5.py and Gta5.cs skip; its nine stretches of track are in ls17/head.txt as "put" lines. MapCity.cs: "put" things longer than 60 m are now split over the squares too.
+    ADDED LATER (<GTA5EXPORT>/north, exported 29 Dec): farm.ymap farm_props.ymap trailerparka..e_grp1.ymap methtrailer_grp1.ymap (O'Neil farmhouse, trailer homes of Stab City) and test_tree_*.ydr (629 forest trees: their names were guessed by joaat).
+    FARMHOUSE: rooms not in the export; dark glass lining 15 cm inside the walls on both storeys (ls17/mkpanes.py lining, measured with research/planydr.py).
+    BARK: prop_tree_bark_02 is in no exported file; Gta5.cs Find takes prop_douglas_fir_bark for it. research/findpic.py <picture> = which files hold a picture (25 s for the whole export).
+    WALKING WINDOWS see only 102 m of height: a "closed" hole at the very top or bottom of that slice is no hole (look with research/floors.py).
+    SHOPS: research/plan.py draws floor plans of the solid walls; bank, sheriff, petrol station, custom shop measured with it (ls17/mkpanes.py).
+    TESTS: ls17/d8.txt (89 drives, mkdrives8.py), ls17/fall8.txt (windows t.., mkfall8.py). WAY BACK: ls17/restore.sh (old/ls3_2052 = the build before). BACKUP of this one: old/ls3_2361. The next install.sh has to compare with old/ls3_2361.
+    INSTALLED 29 Dec 2026 15:55: 2361 files (2137 tiles, 224 far blocks), 389 free. THE WHOLE OF GTA V IS IN. User, 30 Dec: map fully working, "everythings super clean". CHECKED: rays 2361 of 2361 | drives 93+27+47+34+89 | 95 walking windows, no hole over the sea | loading test 116 ok, 0 wrong | old ground unchanged at 5,589 points | script checker 0 errors.
+    BACKUP MOVED: old/ls3_2101 is now D:/LCKMapMaker_old/ls3_2101 (C: had 16 GB free).
+  CLEANED OUT 30 Dec 2026, about 16:22, at the user's wish ("only keep bare map maker"): all 15,028 built model files (.zdr .zbn .zft) in this folder. Windows showed 150 GB (hard links counted again and again), now about 3.3 GB. Left: program, source, research, recipes, scripts, notes.
+          THE MAPS ARE NOW IN TWO PLACES: in the game (bin/mods/stream/GTAMULTIVERSE + the rest of the mod) and in D:/GAMES/GTAMULTIVERSE.zip (26.7 GB, every file unpacked as a test, 0 bad). Desktop/GTAMULTIVERSE holds only the README: the user moved the rest into the game.
+          TO CHANGE A MAP NOW: take the tiles from the game, or build the piece again from its recipe. The join scripts (joinls, join9, ls18/join) want ALL tiles of a map in the work folders: do not run them on half of it. Install scripts that need the tiles are void (old/before_cleanup). No way back to older versions (q8, test20, cayo_2, ls3_2361b) any more.
+          SOURCES GONE FROM D: (not by me; between 15:34 and 16:17 on 30 Dec): <GTA5EXPORT> (GTA V exports), <GTA4>, GTA V in Steam. Still there: Desktop/gta4maps, Desktop/NYTEST. Los Santos or Cayo again needs new exports, Liberty City needs the GTA IV folder.
+          PROOF THE PROGRAM WORKS: North Yankton built from NYTEST, 173 tiles, all sound (43 the same as in the game, the others differ: newer program and more props than the installed one).
+  [done]  10. GTAMULTIVERSE, ALL MAPS AS ONE MOD (30 Dec 2026). CONFIRMED by me in game, 30 Dec 2026: "all the maps worked fine".
+          IN THE GAME: all 10 map folders (4 maps + 6 pause map) moved from bin/mods/stream/lckmap_... to bin/mods/stream/GTAMULTIVERSE/lckmap_... (VISE looks into folders in folders). Scripts, map_data.zmt, s21carloader/shared and NoWorldLimits.asi stay where they were: their loaders want them there.
+          THE PACK: Desktop/GTAMULTIVERSE = README.txt + bin + mods, dropped into any MyDevKit-play. 4,536 files, 40.6 GB. The map files are HARD LINKS to the ones in the game: no extra space, but a change IN PLACE in one changes the other. Needs VISE, s21carloader and the menu v295 there.
+          MAKE AGAIN after a change: delete Desktop/GTAMULTIVERSE, python multiverse/pack.py make, then check. README text: multiverse/README.txt.
+          WAY BACK: game closed, python multiverse/pack.py back (folders go out again; then old/before_multiverse has my tools with the old paths).
+          MY TOOLS with the new path: ls17/install.sh restore.sh, ls18/install.sh, research/slots.sh join9.sh, fix3/scan.py undo.json, minimap4-7/INSTALL.ps1. research/wide.py and check_own.py take the folder as an argument: give the new one.
+          SHARING: never this pack (made from Rockstar's files). To share: Map Maker + scripts only, people build from their own games.
+  [done]  9y. MOUNTAINS VANISH AT THE EDGE OF THE SCREEN (30 Dec 2026). CONFIRMED by me in game, 30 Dec 2026: "the mountains are fixed, everything turned out perfect".
+          CAUSE (worked out from files and pictures, only the game can prove it): the game seems to decide by the size of the SOLID SHAPE whether an object of ours is on the screen. Far blocks (up to 800 m wide) stand on a box of 4 x 4 x 1 m in their middle: once the middle left the picture, the whole block was gone. Near tiles have a full-size shape and never did it.
+          CURE: research/wide.py writes the size of the whole model into the head of the solid shape (one piece: also into the piece and the one box of the tree). Nothing more is solid. In place: 981 tiles: 601 far blocks of all three maps + 380 near tiles with long wires or other parts that are not solid (mostly Los Santos).
+          IN THE PROGRAM: MapCity.cs FullSize does the same for every new tile (program before: old/src_farbox). A fresh build of Cayo's far view comes out the same byte for byte.
+          WAY BACK: game closed, python research/wide.py back fix3/undo.json (keep that file).
+          CHECKED: files 0 bad in all maps | no tile too small any more | shooting test 981 of 981 | only the size numbers changed.
+          NOTE: only the 150 nearest far blocks of 224 stand at once (SKY). From Sandy Shores the 74 left out are low land over 4.1 km away in the south, not mountains.
+  [done]  9x. BROKER ON SMALL TILES OF ITS OWN (30 Dec 2026). CONFIRMED by me in game, 30 Dec 2026: "the whole map is solid now, very clean".
+          REPORTED with pictures after 9w: at the spawn all 4 corner buildings, Roman's garage, the Pay and Spray at the park, the road at Niko's house and the hill south of the spawn turn INVISIBLE as soon as I move; standing still they are back. (So 9w cured the flicker at most, not this.)
+          CAUSE: Broker stood in 11 giant models in the game's own places; the game hides pieces of those as the camera moves (walls gone, fire escapes still there). All other boroughs are small tiles and never did it.
+          CURE: 69 own tiles lckb_a .. lckb_h (GTA IV x 640..1700, y -960..270, 134 m each, 1.2 GB) at z 125.02. The 11 giant models are emptied (test21/both = test20 with the blank model in their places). The game's own solid ground of Broker STAYS underneath, 2 cm lower: nobody falls through while tiles load.
+          The 23 tiles lckj_ (ends of Broker) are not needed any more and are out. The skyline over Broker now looks at the lckb_ tiles.
+          LIMIT: all maps together 3,892 of 4,097 model files, 205 free. slots.sh refuses above 3,897, so only 5 more before that reserve has to be talked about.
+          BUILD: research/mkown.py bk? + research/city_b.sh (as city.sh, lists from research/gta4) ; apart.exe bk bk_new research/shells_gta4.txt 0.01 ; bash research/join9.sh -> q9
+          CHECKED: files 0 bad of 1,221 | shooting test 69 of 69 | drives 10 of 10 (now also Broker Bridge and Broker to Dukes) | walk from the street into the safehouse flat | old and new surface compared (tools/missing.exe): 99.5 % the same, the rest looked at | no open cracks | trial build of the loader 250 of 250 | pretend game: none twice, none left behind, at most 26,262 steps a tick.
+          PUT IN: bash fix2/install9.sh | WAY BACK: bash fix2/install9.sh back (game closed)
+          TO EXPECT: after landing Broker comes up tile by tile, nearest first, like Midtown.
+  [done]  9w. LIBERTY CITY WITHOUT FLICKERING BLOCKS (30 Dec 2026, asked for by the user with FusionFix as a hint: "glitchy" blocks in Broker, maybe Dukes, Manhattan is fine). In game 30 Dec 2026; the vanishing buildings were another matter, see 9x.
+          CAUSE: GTA IV has things that only throw shadows (.ide flag 0x800), 9 in the whole game. We drew them. SHAD_bs_ten01..03 = rough shells standing exactly in the walls of the three tower blocks at
+            world (1649,-7370) (1602,-7268) (1702,-7258): 11,700 of Broker's 18,300 m2 of doubled surfaces. Manhattan has none on buildings. The others: QW2shadprox1 (Dukes, under a lawn), railtrck3..7_shdw_MH5 (rails, north Algonquin).
+          FUSIONFIX: its shaders write the depth as a logarithm, so skins a few mm apart stay apart far away; it also swaps single models. We can't change the game's shaders, so the space goes into the shape.
+          DONE, on the finished files, no rebuild (research/tools/apart.exe): shells out (2,030 triangles), faces that are there twice out, a skin lying within 2 mm on another one lifted 1 cm (2 or 3 cm where several lie on each other).
+            Broker 18,305 -> 2,636 m2; Dukes, Queens and Broker's ends about 5,850 -> 3,610; rails 1,592 -> 736. What is left has gaps of 2 to 6 mm, like all over Manhattan where nobody sees anything. Solid ground not touched.
+          CHECKED: diff_in_place.exe: every byte the same but triangle words and point places, 0 wrong | shooting test 100 of 100 | same drives as before | trial build of the loader 250 of 250 files whole | pictures before / after fix2/tower.png
+          FILES: Broker = test20/both (11 models changed), 100 tiles = fix2/new. Put in: bash fix2/install.sh | way back: bash fix2/install.sh back (test19 + old/queens_q8).
+          THE PROGRAM leaves 0x800 things out from now on (MapCity.cs Near). If Liberty City is ever built again, run apart.exe over it once more with research/shells_gta4.txt.
+          SAME CHECK ON GTA IV ITSELF: research/tools/who.cs. GTA IV's folder on D: is gone; its lists (.ide .wpl) are copied to fix2/gta4 (15 MB), use that as the game folder. Second copy: E:\GTA4CE\GTA4 (stick).
+          IF BLOCKS IN BROKER STILL VANISH when the camera turns (not flicker): that is the other difference to Manhattan. Broker sits in 11 of the game's own model places, which hide by the place's box; cure = Broker in own tiles.
+  [TEST]  9v. BARRIERS UP, NO MORE FLICKERING SURFACES (twenty-seventh build, 30 Dec 2026, asked for by the user). INSTALLED 13:15 (Los Santos 69 tiles changed, Cayo Perico 2), not tried in game yet.
+    BARRIERS: all 92 red and white arms at guard booths (90 Los Santos, 2 Cayo) stand upright, 86 degrees; posts and booths stay. In the program: source/Gta5.cs, Raise (works by model name, no recipe word). List of places: python fix1/arms.py; check: fix1/arms.exe fix1/arms.txt s <install> (c = Cayo). Two slightly tilted ones are not seen by it but stand (pictures).
+    FLICKER = two surfaces in exactly the same plane. Trevor's trailer: GTA V's reflection copy of the room (v_26_reflectdirty) -> "without" in li5/slots.txt; the kitchen lino lifted 6 mm. Tunnel under Fort Zancudo: a glow layer (Emissive_Tunnel) on the concrete -> new recipe word "behind <model> <picture> <metres> <picture instead>" (12 cm back, concrete picture) in ls17/head.txt. Del Perro tunnels: reflection copies sm_20_tun?_reflect left out as well.
+    FINDER: research/tools/same.exe <install> <out.txt> <cell m> <gap m> [x0 y0 x1 y1 world]: every doubled surface (whole map 97 s with 0.5 0.006). LEFT AS IT IS: golf course and some land edges (grass on grass, same colour, not noticed by the user). Next time rooms or tunnels are added: leave out models with "reflect" in their name.
+    TESTS: 2361 + 138 tiles good, all drives, walking windows as before, loading 116 ok 0 wrong. Rebuild of single pieces: bash research/rebundle.sh <folders> (list used: fix1/pieces.txt).
+    BACKUPS: old/ls3_2361 and old/cayo_1 = before this; old/ls3_2361b and old/cayo_2 = this; recipes before: old/fix1_before; program before: old/src_2361. Back: bash ls17/restore.sh.
+    LIMIT: research/slots.sh now stops at 3,897 instead of 3,797 (all maps together 3,846 of 4,097).
+  DELETED 30 Dec 2026 at the user's wish (40 GB, C: now 47 GB free): old/ls3_2052, 2177, 2259, 2259b, 2296, 2361, 2377, old/cayo_1, old/queens_q8, test19, fix2/br, ls8/v, all pictures in pics. "WAY BACK" / "BACKUPS" lines that name one of these are void, also ls17/restore.sh, fix1/install_cayo.sh and fix2/install.sh back.
+    Small settings of them: old/recipes/cleaned_30dec. KEPT: old/ls3_2361b and old/cayo_2 (= what is installed, take no room), q8 + test20 + fix2/new (way back of Broker: fix2/install9.sh back, about 2 GB). The folder pics must exist: the viewer writes there.
+    MEASURE FIRST next time: python research/sizes.py (one folder), fix2/combo.py (groups of folders).
+  DELETED 28 Dec 2026 at the user's wish (20 GB): old/ls3_104 .. old/ls3_2082, the picture folders in ls7 ls9 ls10 ls15, y1 y2 y3, ls1/install. "WAY BACK" lines above that name one of these are void; the small settings are in old/recipes. The only way back now: old/ls3_2101. Kept: y4 (y5 is made from it), y5, q8, test19.
+  [later] Subway tunnels and stations
+  [later] A button for this in the program window, and simpler models for far away
+
+LOS SANTOS: IN THE WESTERN SEA (place tested in game 27 Dec 2026)
+  RULE FROM THE USER: the VISE menu is not used. Everything to do with maps goes through the user's own menu (MyDevKit-menu, F4), as with Liberty City.
+  KNOWN: "world's edge x -10156..4712, y -8574..10742" is only the box round Leonida in two of VISE's example scripts. NOT PROVEN to be a wall. The game's pause map has squares for x -14336..7168, y -11264..13312.
+  LAND (places in the menu's lists): Vice City's east coast ends at x 2200 for y -1000..3000, at x 900 for y 3000..4000, at about x 300 for y 4000..5000, at 100 for y 5000..6000; nothing east of x -700 above y 6000. Land ends about y 8600 in the north.
+  SIZES, FROM MEMORY, NOT MEASURED: the city of Los Santos about 4.5 x 4.5 km, all of San Andreas about 8 x 12 km. Measure from the export (all .ymap files) before deciding.
+  SEA TEST 1, RESULT (27 Dec 2026): x 5600, 7000, 9000, 11500 (y 5500) KILL after about 60 s, even with invincibility on (without it: not tried). x 4200 (y 5500): alive over 6 minutes. (-13000, 0): alive about 9 minutes. The pieces stood, drew and were solid everywhere, even at x 11500.
+    So the edge in the east lies between x 4200 and 5600. What kills is not found (nothing in the logs). The box in the game program is NOT it: that code only holds the pause map's scrolling in, and (-13000, 0) is outside the box.
+  WHAT THE USER WANTS: only the bottom of the map: the city, round and up to the dried canyon behind the casino, the observatory, the hills with Franklin's and Michael's houses. No interiors except the safehouses and the strip club, those you can walk into.
+    Later, if it fits: Sandy Shores with the airfield and Trevor's trailer. Nothing north of Sandy Shores (no Chiliad, no Paleto).
+  PLACE: GTA V + (-12200, +2000, height still to choose). GTA V x -2200..2800, y -3400..1400 becomes world x -14400..-9400, y -1400..3400. Sandy Shores (GTA V y up to 4600) becomes y up to 6600, on the same map, no separate island.
+    There is a GTA 6 island at about (-9900, -2900) to (-10010, -2300): stay north of y -1700. Mainland's nearest known places: (-8004, -529), (-8326, 6254). GTA V numbers from memory: check with the .ymap files.
+  SEA TEST: bin\scripts\lckmap_seatest.luau (research/mksea.py): the piece lckv_09_03 alone at x 4200, 5600, 7000, 9000, 11500 (y 5500) and (-13000, 0). Go there: menu > Teleport > North Yankton > Sea test 1..6.
+    SEA TEST 2 (menu v286, "LS test 1..6"): (-14400,-1400) airport | (-9400,-1400) docks | (-14400,3400) west beach | (-9400,3400) canyon | (-11000,6600) Sandy Shores | (-16500,1000) far west, only to know the edge.
+    vise.log, "[LCK Sea test]": lines up to 300 s, "YOU DIED after .. s", "left ... after .. s". Then delete the script (and the buttons with the next menu build).
+    RESULT (27 Dec 2026): the user says 1 to 5 all lasted 90 s. In the log: 1, 2, 4 and 5 alive for 90 s or more; number 3 (-14400, 3400) was never pressed, 5 was pressed twice. Try it again before the west beach is built.
+      6 (-16443, 953) DIED after 58 s: so the edge in the west lies between x -14400 and -16443. Nothing may stand west of about -14400.
+  THE USER'S FILES: export <GTA5EXPORT> (all new exports go to D:) | GTA V itself <GTA5> (archives encrypted: the user exports with OpenIV).
+  FIRST DISTRICT (ls1): GTA V x -430..626, y -2180..-1124 = world x -12630..-11574, y -180..876, heights as in GTA V (sea at 0 in both games). Tiles lckl_sc_*, folder mods\stream\lckmap_santos (hard links to ls1\install), script bin\scripts\lckmap_santos.luau.
+    BUILD: python research/mkls.py ls1/slots.txt lckl_sc -430 630 -2180 -1130 96 ; EXPORT5=<GTA5EXPORT> bash research/city5.sh ls1 -430 630 -2180 -1130 -12200 2000 0 ; python research/mkmap.py ls1/install lckl_types 1500 ; python research/mksantos.py ls1/install ls1/scripts/lckmap_santos.luau
+    GO THERE: menu v287 > Teleport > Go to Los Santos = (-12070, 640, 28.26), the street south of the club (club: world -12072 708).
+    CHECKED: files 0 bad | ray test 102 of 102, 0 wrong | drive test 4 of 4 | script checker 0 errors | pretend game (research/test_ls.py) 0 wrong. Drive test places = world minus (364, -6848).
+    KNOWN: gaps in the ground only along the north edge (y over 725, one right behind the club at x -12121..-12071 y 725..745): that ground belongs to the next district, downtown.
+    MISSING: 77 shared pictures, mostly roads and pavements (im_road_*, im_sidewalk_*; list ls1\missing_pics.txt), others stand in | 2,750 kinds of props (research/ls_survey.py) | the club's inside.
+    THE CLUB'S INSIDE: v_strip3 is only its collision and place. The models are in x64h.rpf\levels\gta5\interiors\v_int_19.rpf (v_19_*) and x64h.rpf\levels\gta5\interiors\int_props\int_club.rpf (from mod pages).
+    OTHER INTERIORS (from mod and forum pages, not checked): Franklin's aunt's house v_int_57.rpf (stands in this district, world -12212 562), Franklin's house in the hills v_int_24.rpf, both beside v_int_19.rpf; shared things in int_props\int_residential.rpf. Street props: x64h.rpf\levels\gta5\props.
+    The shared ground pictures: file not known; ask OpenIV's search for "gtxd".
+    Two states of one place, left out: sc1_01_oldbill, sc1_14_oldbill, carwash_without_spinners, coroner_int_on, coronertrash, sc1_27_cut, hei_*, lr_* (slots word skip, ls1\head.txt).
+  SECOND BUILD (ls3 = ls2 the district + li1 the club's inside + li2 the aunt's house inside), 27 Dec 2026: 8,446 things instead of 1,712, 104 tiles, 7.2 M solid triangles, biggest tile 17.6 MB, all standing at once 1,111 MB in the script's own count.
+    BUILD: python research/mkls.py ls2/slots.txt lckl_sc -430 626 -2180 -1124 96 ; export EXPORT5=<GTA5EXPORT> ; bash research/city5.sh ls2 -430 626 -2180 -1124 -12200 2000 0 ; bash research/city5.sh li1 74 154 -1321 -1261 -12200 2000 0 ; bash research/city5.sh li2 -42 18 -1465 -1405 -12200 2000 0 ; bash research/joinls.sh  (the first can run beside the other two, about 55 s)
+    INTERIORS: "indoors v_int_19" / "indoors v_int_57" in li1, li2 slots.txt. LEFT OUT ON PURPOSE ("without"): v_19_strpshellref, v_57_mirrorproxy*, v_57_reflect, v_57_mirrorfloor = GTA V's helper copies for mirrors: seen from one side only, but SOLID, they shut the front door.
+      Eight cloth curtains in doorways (v_19_strmncrt1..4, strpstgecurt1..2, strpprvrmcrt015/016) are left out too: everything we draw is solid, so they shut the rooms. EXPECT THE SAME in every other GTA V interior: look for mirrorproxy, reflect, shellref and curtains first.
+    FIXED in Gta5.cs: a material whose colour picture IS its bump map (0x46B7C64F = 0xF1FE2B71) is an overlay with no colour: skipped now (it made a blue floor). Before: old/Gta5_ls1.cs.
+    CHECKED: files 0 bad | ray test 104 of 104, 0 wrong | drive test 4 of 4 | walk test from the street: every room of the club (9 of 9) and of the aunt's house (6 of 6) | same 14 gaps, all on the north edge | script checker 0 errors | pretend game 0 wrong, never without ground.
+    NOTE: view_own.py does not draw triangles that reach behind the camera: a "hole" near the eye may only be that. Check with ground5.py.
+    STILL MISSING: 85 shared pictures, others stand in; 652 kinds of props in 13,922 places (research/ls_miss.py; names found with research/names_try.py): bushes, fences, air conditioners, roof vents, bins, dumpsters, palms, signs.
+    TO EXPORT: the road pictures should be in globalroads.ytd: update\x64\dlcpacks\patchday2ng\dlc.rpf\x64\levels\gta5\generic\gtxd.rpf (from a search summary of a GTAForums thread, page itself not read, NOT CHECKED). The user found no file called gtxd in the GTA V folder: it is inside an archive.
+    New tools: research/int_ls.py (what is in an interior), blocks.py (which thing stands in this box), bluepics.py, mats.py (materials of a model), ls_miss.py, names_try.py, joinls.sh.
+  THIRD BUILD (27 Dec 2026): 105 tiles, 1,313 MB, 10.6 M solid triangles, biggest 24.6 MB. Pieces: ls2a..ls2d (the district in quarters), li1 (club), li2 (aunt's house), joined in ls3.
+    BUILD: export EXPORT5=<GTA5EXPORT> ; bash research/buildls.sh ls2 -430 50 626 -2180 -1700 -1124 (90 s, three quarters at a time: 6 GB memory each) ; city5.sh li1 and li2 as above ; bash research/joinls.sh. Settings: ls2/head.txt + ls2/panes.txt + ls2/ground.txt.
+    LIGHTS ON THE GROUND: parts of GTA V's breakable posts sit round their own bone; every part has to be moved onto its bone (Bones/Hang in Gta5.cs). North Yankton (y5) and Liberty City were built before this.
+    OPEN SHOP WINDOWS: the glass belongs to the shop's inside, which is not in the export. Shut with own sheets: slots word "sheet <picture or dark_glass> <four points>". Dark glass: 24/7, clothes shop, gas station, barber, coroner. Roller doors: fire station, chop shop. List of such shops: python research/milos.py.
+    HOLES: they were NOT meant to be there: the ground belongs to downtown. Filled with plain tarmac (ls2/ground.txt, made by research/tools/fall.exe, which walks a person over the district and lists every place where one falls into the sea). Left: 6 slits, 8 m2, up to about 1 m wide, x -12386..-12346 y 751..753.
+    CLUB DOOR: with the new props the club got its own shut front door (prop_strip_door_01): "open prop_strip_door_01 95" in li1/slots.txt. ALWAYS repeat the walk test when props are added.
+    MEMORY: with all props the first try was 172 tiles, 2,075 MB: over the script's 1300 MB, and the pretend game lost the ground 101 times. So: pictures 100 per metre, not 200 (li2 too); small street things over 900 triangles in the game's own second look (Second() in Gta5.cs; lamps and signals not); fill ground inside the quarters, not in tiles of its own.
+      THE NEXT DISTRICT MAKES THIS WORSE: measure how near the nearest missing tile gets before installing.
+    CHECKED: files 0 bad | ray test 105 of 105 (research/rayls.sh, remembers results by content in old/ray) | drive test 4 of 4 | walk test club 9 of 9, aunt 6 of 6 | script checker 0 errors | pretend game 0 wrong.
+    STILL MISSING: leaves of bushes and palms, wire mesh of fences (see-through pictures).
+    Way back to the second build: game closed, empty the folder, copy old/ls3_104/* into it, its lckmap_santos.luau into bin\scripts.
+  FOURTH BUILD, WITH DOWNTOWN (27 Dec 2026): 193 tiles, 2,438 MB, 19.0 M solid triangles, biggest 31.4 MB. Downtown = GTA V x -430..722, y -1124..-356 = world x -12630..-11478, y 876..1644. Export: <GTA5EXPORT>/DOWNTOWN.
+    BUILD: as the third build, and for downtown: PRE=t bash research/buildls.sh ls4 -430 146 722 -1124 -740 -356 (about 60 s; one district after the other, not both at once) ; then joinls.sh. Settings: ls4/head.txt (what is skipped: second states of a place, mission things) + ls4/panes.txt. Tiles lckl_s* = first district, lckl_t* = downtown.
+    LEAVES: GTA V trees carry a "trees_shadow_proxy" ball, unseen in the game, only for shadow; it was drawn solid. Now left out, with everything see-through on a plant. prop_tree_lficus_05 has one more ball in its trunk part: cut out by NoBall() in Gta5.cs, found with research/treeballs.py. Bushes, weeds, grass: the word "without" in head.txt. The clipped box hedges in walls and planters are part of the buildings and still stand.
+    FRONTS SHUT WITH DARK GLASS: clothes shop, police station, bank, gun shop. A concrete sheet closes a hollow tower next to the car park.
+    GROUND: ls2/ground.txt now holds only shop floors and two pieces of real ground that are in no file of the export: behind the police station (GTA V x 411..489, y -1063..-1031) and a lot (x 418..450, y -866..-835). The old fill is kept as ls2/ground_before_downtown.txt.
+    LOADING ORDER: the map is twice as big as what may stand at once (1300 MB). Nearest first lost the ground 13 times at racing speed in the pretend game with slow loading. The script now looks 6 seconds ahead along your way: 0 times. Also: a tile's object is searched within 250 m instead of 80 (tile lckl_sa_03_02 was not found and put up three times); one "near / all done" line in the log per 20 s at most.
+      LIBERTY CITY, SAME SEARCH FIX (27 Dec 2026, installed, NOT YET TESTED IN GAME): 250 m instead of 80, one line in research/lckmap_queens.luau (the template of all city scripts). Four tiles were at risk: lckq_c_01_03, lckq_d_04_01, lckm_a_07_01, lckm_a_05_02 (nearest edge 80 to 131 m from their zero). In the pretend game, which now measures to the nearest edge, the old script put them up to 12 times over each other and left copies behind; the new one puts each up once and leaves nothing.
+      Liberty City still loads nearest first, without looking ahead (that part was not asked for). Way back: old/lckmap_queens_installed_80.luau to bin\scripts\lckmap_queens.luau.
+    CHECKED: files 0 bad | ray test 193 of 193 | drive test 6 of 6 | walk test club 9 of 9, aunt 6 of 6 | script checker 0 errors | pretend game 0 wrong with slow and with real loading times (research/test_ls.py <script> <out> [real]).
+    LEFT OPEN: between the elevated roads in the north and east there is nothing below yet (gaps of 711, 376, 186, 59 and 31 m2, world y above 1365; railings along them): that is the next district. One slit half a metre wide at world x -12114..-12088, y 1518. Hole search: bash research/fallls.sh. FALSE in its list: everything at z 52-53, and the 1,566 m2 at x -12503..-12454, y 1250..1316 (the tower beside the car park: walk.py cannot get behind the wall on any of the five floors, z 32.95, 37.75, 42.65, 47.45, 52.25).
+    Way back to the third build: game closed, empty the folder, copy old/ls3_105/* into it, its lckmap_santos.luau into bin\scripts.
+  FIFTH BUILD, WITH HOLLYWOOD (28 Dec 2026): Hollywood = GTA V x -142..1106, y -356..508 = world x -12342..-11094, y 1644..2508, streets 38 to 119 m high. Export: <GTA5EXPORT>/HOLLYWOOD. Tiles lckl_u*.
+    BUILD: PRE=u bash research/buildls.sh ls5 -142 434 1106 -356 28 508 ; bash research/north4.sh (downtown's north half again: Hollywood reaches into it, that closed the gaps between the freeways) ; bash research/joinls.sh. Settings ls5/head.txt, panes.txt, ground.txt.
+    HOUSES: the 22 apartment houses are models db_apart_01_ .. 10_ (06 without line at the end) and their details .. 01d_; they are in <GTA5EXPORT>/db_apart (28 Dec 2026). Their places: ls3/houses.txt. Two picture names were in no file (hw_15_tpageding_ro_01_ng, im_floortiles03v): the program now takes the twin without the ending (Gta5.cs Twin). The grey plots came out of ls5/ground.txt with research/plotfills.py (old one: old/ls5_ground_plots.txt). Still without a name: 0xab8799fa (warehouse, GTA V 986,-138) and 0xe4f2c360 (GTA V -40,-58).
+    TOOLS FOR A MISSING PICTURE: research/housepics.py (what models use, where it is), findpic.py (names in all .ytd in half a minute), housesheet.py (the houses in ten pictures).
+    INSTALLED 28 Dec 2026 (sixth build). Checked: files 0 bad, ray 293 of 293, drives 9 of 9, walks good, holes 3 m2 of cracks in the west, pretend game 0 wrong. Way back to the build without houses: old/ls3_293/*, its lckmap_santos.luau into bin\scripts.
+    LEFT OUT: red carpet and posters of a film premiere (mission), one of two posters of every pair, garage and flat insides below the map.
+    NEW TOOLS: research/district.py (what a new export holds, what is missing: READ ITS WHOLE LIST), doorpics.py (all shut doors on one picture). fall.exe now sees 102 m of height from FALL_Z (2, Hollywood 28) and prints "door" lines: where a floor ends under a roof = where a pane belongs. Holes it reports in Hollywood at z 28 are false (real ground is below 28): never fill there.
+    CHECKED: files 0 bad | ray test 293 of 293 | drive test 9 of 9 | walk test club 9 of 9, aunt 6 of 6 | script checker 0 errors | hole search: 5 m2 of hairline cracks in the west, east clean | pretend game 0 wrong with loading times as in the game; with loading 5 times slower and random failures 4 moments without ground downtown and 13 in Hollywood at 200 km/h.
+    INSTALLED 28 Dec 2026. Way back to downtown's build: game closed, empty the folder, copy old/ls3_193/* into it, its lckmap_santos.luau into bin\scripts.
+    LOADING ORDER: first the tile under you, then the squares you will drive over in the next 8 s, then what stands beside the way.
+  SEVENTH BUILD, WITH ROCKFORD HILLS (28 Dec 2026): GTA V x -1870..-430, y -740..508 (+ 2 tiles east of it) = world x -14070..-12630, y 1260..2508, streets 21 to 86 m high. Export: <GTA5EXPORT>/beverly_01. Tiles lckl_v*.
+    BUILD: bash research/build6.sh (seven pieces a..g, three at a time, 2.5 minutes; or only some: build6.sh b f) ; bash research/build6.sh west4a west4c (downtown's west half again, the roads meet there) ; bash research/joinls.sh. Settings ls6/head.txt, panes.txt, ground.txt.
+    SKIP WORDS MUST BE THE BEGINNING OF A PLACEMENT FILE'S NAME: "joshhse_burnt" did nothing, "bh1_47_joshhse_burnt" works (the burnt mission house stood inside the whole one).
+    MICHAEL'S HOUSE was shut in this build; since the eighth build it is open (see EIGHTH BUILD). The old closing: old/recipes/ls6_panes_439.txt, ls6_ground_439.txt.
+    OPEN ON PURPOSE: the gaps between the plaza and the freeway in the south (6,700 m2 and strips, world x -13109..-12620, y 1372..1595): the next district's ground is missing there. Also the strip to Hollywood.
+    TOOLS: research/sheet.py (any list of views on one sheet), doorpanes.py (door lines -> panes), smallfills.py (takes only small holes and shop floors from the hole search), fallls.sh rockford (five pieces; the start must not be inside a lamp post).
+    LOADING: while you drive one loading place stays free for the road ahead; what is under you or on your way may take one more (4 instead of 3).
+    CHECKED: files 0 bad | ray test 439 of 439 | drives 12 of 12 | walks club, aunt good | holes: only the open gaps above | pretend game 0 wrong at the game's loading speed; slowed down 5 times: 12 moments without ground downtown, 3 in Hollywood, more in Rockford Hills.
+    Way back to the build before: old/ls3_293_houses/*, its lckmap_santos.luau into bin\scripts.
+
+  EIGHTH BUILD, MICHAEL'S HOUSE INSIDE (28 Dec 2026): v_int_44 = v_michael + v_michael_garage. Export: <GTA5EXPORT>/INT44, furniture in INT44/VRES, doors in INT44/v_ilev_mm. One tile lckl_i_michael (27 MB, 471 things), world x -13020..-12993, y 2166..2192; front door -13016.4,2178.3,71.2.
+    BUILD: export EXPORT5=<GTA5EXPORT> ; bash research/city5.sh li3 -837 -777 147 207 -12200 2000 0 (10 s) ; bash research/build6.sh f ; bash research/joinls.sh. Settings li3/slots.txt.
+    NEW WORDS in slots.txt: "sets <name> ..." = of an interior's story versions only these (research/mlosets.py lists them; here the tidy everyday house). "open <thing> <degrees> x y" = only the door standing at that GTA V place (the wardrobe door opens the other way).
+    FIXED IN Gta5.cs: a list file with two interiors gave each of them all things of both (house and garage stood twice). Each takes its own now. Only v_int_44 has two so far.
+    LEFT OUT: mirror helper copies (v_44_*refl), v_44_shell_dt, the garage's roll door (prop_ld_garaged_01, so a car fits in). STILL MISSING: 16 kinds of small things without a known name; some posters, magazines and rugs have no picture in any exported file.
+    TOOLS: research/names44.py (names of missing things), heavy.py (heaviest things), sheet.py <views> <out> <name> li3/install (only one folder: 5 s instead of 70).
+    CHECKED: files 0 bad | ray test 440 of 440 | drives 12 of 12 | walk through every room, garage, stairs, both garden doors good | holes the same as before | pretend game 0 wrong at real speed.
+    GATES: "open prop_lrggate_02_ld -90 -844.05 155.96" and "open prop_bh1_48_gate_1 95 -848.93 179.31" in ls6/head.txt (only Michael's; the big gate also stands at 7 other villas). ls1/drives.txt has two new drives from the street into the garage; the 9th number there is a search radius.
+    Way back: old/ls3_440 (house, gates shut) or old/ls3_439 (house shut), each install + scripts.
+
+  ELEVENTH BUILD, LITTLE SEOUL kt1 (28 Dec 2026): GTA V x -1198..-430, y -1604..-740 = world x -13398..-12630, y 396..1260. Export <GTA5EXPORT>/kt1. Pieces ls8a..ls8d (tiles lckl_xa*..lckl_xd*), settings ls8/head.txt, panes.txt, ground.txt.
+    BUILD: bash research/build8.sh (a b c d = the district; 6b 6c 4a 4c 2c = the edges it reaches into; 2.5 minutes, three at a time) ; bash research/joinls.sh. It brought the ground under the freeway.
+    CLOSED: gun shop door and petrol station shop with dark glass (ls8/panes.txt); the dead end of the tram track with tarmac (ls8/ground.txt). Glass must stand right behind the frame: 25 cm further back the floor already ends.
+    CAREFUL: the hole search (fall.exe) did NOT report the open petrol station shop, reason not found. So after each district also list the shops whose inside is missing (placement files with "milo") and look whether glass stands near. Done for the whole map: all closed.
+    OPEN: beside the western motorway (world x -13330..-13236, y 1318..1422, 550 m2), the west edge and the south edge (next districts), the hill side north of y 2270.
+    CHECKED: files 0 bad | ray test 524 of 524 | drives 27 of 27 (5 new) | rooms walk well | pretend game 0 wrong, with a new race through Little Seoul.
+    Way back: old/ls3_478, install + scripts.
+
+  TENTH BUILD, BURTON bt1 (28 Dec 2026): export <GTA5EXPORT>/sunset (no duplicate bt1 files; a few loose .dds/.mesh/.otx beside them are not needed). No new pieces: it fills ls7a and the edges of 7b 6c 6f 5a 5c 4c.
+    BUILD: bash research/build7.sh ; bash research/joinls.sh. The car park and the subway entrance of bt1_04 are built in (word "inside" in ls4..ls7/head.txt).
+    CLOSED with dark glass (ls7/panes.txt): Los Santos Customs garage door, the bank door, the Ponsonbys front. Their insides were not exported.
+    CAREFUL: oldfills.py took a whole building's height for ground and so took out the floor of the janitor's flat (put back by hand). Since the eleventh build only flat pieces or ones named like ground count. Old copies: old/recipes/*_ground_before_*.txt.
+    TOOL: research/front.py measures a shop front with level rays (where the openings are, how deep). Tile lckl_wb_00_02 is gone: it held nothing solid.
+    OPEN: under and beside the freeway in the south (world x -12800..-12480, y 1330..1545, already open before), and the hill side north of y 2270.
+    CHECKED: files 0 bad | ray test 478 of 478 | drives 22 of 22 (3 new in Burton) | rooms walk well | holes: only the open places above | pretend game 0 wrong.
+    Way back: old/ls3_479, install + scripts.
+
+  NINTH BUILD, THE STRIP ss1 (28 Dec 2026): GTA V x -430..-142, y -356..508 = world x -12630..-12342, y 1644..2508. Export: <GTA5EXPORT>/INT44/NEW. Tiles lckl_wa*, lckl_wb*; they took the place of piece ls6g (lckl_vg*).
+    BUILD: bash research/build7.sh (a b = the strip, 5a 5c 6c 6f 4c = the edges it reaches into; 2.5 minutes) ; bash research/joinls.sh. Settings ls7/head.txt, panes.txt, ground.txt.
+    CLOSED: Tequi-la-la's front and back door (last 2 lines of ls6/panes.txt); a floor under the janitor's flat (ls5/ground.txt). Inside of the rock club, comedy club and flat left out on purpose.
+    OPEN: the five blocks of bt1 (one can fall into the sea there), and the hill side north of y 2270.
+    TOOLS: fallls.sh strip (three pieces), oldfills.py ss1 (own ground fills lying under a new district's real ground), five new drives in ls1/drives.txt, a leg across the strip in test_ls.py. To see whether the game runs search for "scarlett|mydevkit|gta6": "gta" alone also finds Windows' SoftLandingTask.
+    CHECKED: files 0 bad | ray test 479 of 479 | drives 19 of 19 | holes: only the open places above | pretend game 0 wrong at real speed.
+    Way back: old/ls3_440b (before the strip, with gates open), install + scripts.
+
+  CRASH 28 Dec 2026, 02:52 (evidence: old/crash): the GRAPHICS CARD hung, not the map loader. "host GPU device removed", 0x887A0006, exit -2005270523, Windows LiveKernelEvent 141. Card: RX 9060 XT. Windows logged the same hang on 9, 11, 14, 18, 22, 23 Dec, BEFORE the first map (26 Dec), and on 27 and 28 Dec. MyDevKit-play/options.ini describes this code as a known RX 9000 shader problem.
+    NOT KNOWN: which shader. None of the named bad ones ran at the hang, except 3e7c51f5a390d0f0 (indirect light; named there for RX 6000, not proven). Whether our maps make it more likely is not known either.
+    DONE: options.ini gpu_debug = on (backup options-before-gpudebug.ini): costs about 13 % frame rate, names the shader at the next hang in logs/play.log. THEN: put that hash into amd_leave_out = default,<hash>, test, and gpu_debug back to off. play.log is written new at each start: copy it first.
+  CRASH 28 Dec 2026, 17:31 and 17:33 (evidence: old/crash_1228_b): NOT the graphics card. Too many script objects at once, made by my far view of the fifteenth build. See LIMIT OF OBJECTS in 9n. Fixed in the sixteenth build.
+    heap_nonuniform with the three programs was tried for 1 1/2 hours, says nothing for or against it as a cure for the black car (these two crashes hid it). Put back to "default" at the user's wish; options.ini is again the same as options-before-nonuniform.ini.
+    Liberty City never crashed with up to about 340 objects (counted from its script), Los Santos did at about 400: so 300 is the limit used now.
+  CRASH 29 Dec 2026, 02:35 (evidence: old/crash_1229_0235): the graphics card again (device removed, page fault at 0x60000441a000, outside everything), not the object limit. During the user's evening in the twenty-first build; the next start (02:36 to 02:48) went well. USER, 29 Dec: "it was just black car" = the known black-car crash, still unsolved.
+  CRASH 30 Dec 2026, 00:08 (evidence: old/crash_1230_0008): the black-car kind again: device removed, page fault at 0x40000410e000, outside everything. The same three programs (3b471c122be79b3e, 9f017d9011377efa, 9146291b38ea9ce1) were in the lists running at that moment, as on 28 Dec 16:07 (they run all the time, so this is a hint, no proof).
+    SWITCHED ON AGAIN 30 Dec 2026 at the user's wish: heap_nonuniform = default,<the three>. First real test of it: in the first try the object limit crashed the game. gpu_debug stays on. Next start 20 to 30 minutes. WAY BACK: MyDevKit-play/options-before-nonuniform2.ini.
+    The user installed NoWorldLimits.asi (mods folder, 29 Dec 01:30): no kill at the world's edge any more. Its log: outline of the map was x -16238.5..5552, y -8708..10302, limits x and y -18000..18000. So the rest of the west coast (9s) is no longer held up by the kill line.
+    USER TESTED IT, 29 Dec 2026: drives straight through the old death barriers, the cars work in the death zone, all forced kills are blocked. A small trouble with vehicle health out there is NOT ours: the user has it done separately (mod menu maker).
+  CRASH 28 Dec 2026, 16:07 (evidence: old/crash_1228_1607): same hang, this time RECORDED. Page fault at 0x2be9000, outside everything the game owns. The card stopped at command 3 of 47: compute 3b471c122be79b3e = BatchCullMeshlets (picks the pieces of models to draw), running side by side with 9f017d9011377efa and 9146291b38ea9ce1 (BatchCullInitArgs): any of the three can be the one. World -14409.9 1662, car '90 Elegy, no add-on.
+    USER SAYS: it is the same every time: the car turns black, then the crash. Seen in the Elegy and the Raiden, both standard cars.
+    NOT the draw count (9251 at the end, 8733 went well before). NOT one car. NOT proven: that our maps play no part.
+    CORRECTION: "the hang is older than the maps" is weak. Windows lists hangs from 9 Dec but does not name the program; MyDevKit's own crashes.log has none before 27 Dec, the day after the first map.
+    DO NOT put the three into amd_leave_out / leave_out: that switches off the drawing of much of the world. DO NOT use MYDEVKIT_VIEW_HEAP=uncapped: black picture on AMD (their own note).
+    SWITCHED OFF AGAIN 28 Dec 2026 (user: worse; but the crashes then were the object limit, so this was never really tested). It was (way back: heap_nonuniform = default, or MyDevKit-play/options-before-nonuniform.ini; first start takes 20 to 30 minutes; play.log at the start must name the three in heap_nonuniform=[...]): options.ini heap_nonuniform = default,3b471c122be79b3e,9f017d9011377efa,9146291b38ea9ce1. Made for the same kind of fault on RX 6000 (MyDevKit/crates/mydevkit-shader/src/emit/lower.rs, "a page fault outside every resource"). Untested for these three. Keep gpu_debug on until it has held.
+    ALSO KNOWN: the host's table of views ends at 606,782 of the game's 1,245,184 places, what lies past it reads empty. Could be the black car; not proven.
+  Way back: game closed, delete the folder and the script (or put ls1\install and ls1\scripts back while they exist); the menu before: bin\mydevkit-before-v287.exe.
+
+NORTH YANKTON WITH PROPS AND DEPOT (y5) - SEEN IN GAME BY THE USER, ONE WALL WAS MISSING
+  THE WALL: world x 4087.3..4093.3, y -3382.65, in the store room. It belongs to GTA V's breakable vault door piece des_vaultdoor001 (hash df8c6e7d), which is not in the export. Rebuilt from the wall next to it: "patch" lines in d2/slots.txt
+    (new slots word: patch <thing> <picture> x y, x y, z z, u u, v v). plogint_vaultdoo_refonly must stay in: the other walls of that piece are only in it.
+  New tools: research/plan_own.py (floor plan cut from the finished files, red hairs = the side a wall is seen from), research/leak_own.py (looks round in every room: seeing the BACK of a wall = a wall is missing), research/int5.py (what is placed in the depot).
+  GO THERE NOW: menu (F4) > Teleport > North Yankton: town, bank depot, vault room, back.
+  WHAT: 172 own tiles, 474 MB: lckv_* = the map with the user's exported props (Desktop\NYTEST\PROP SNOW), lckd_a = the depot's outside, lckd_b = its inside with the vault. Same place, folder and script as y3. ROOM is 600 MB now.
+  DEPOT, WHAT IS KNOWN: in y3 the log says its tile stood on its spot and was solid; the user passed about 49 m from it. WHY IT WAS NOT SEEN IS NOT PROVEN.
+    PROVEN: the vault could not be entered, a shut door (prologue_m2_door) stood in the only opening. Left out now; walk.py gets from the gate to the lobby and the vault room.
+    SUSPECTS, all changed: a 4 x 4 picture that only that tile had (now 64 x 64), broken light directions in GTA V's cloth pieces (worked out again now, Upright in Gta5.cs), a very full tile (208,000 triangles; the depot has tiles of its own now).
+  GO THERE: VISE menu > North Yankton > "Go to the cash depot" = the gate at (4145, -3390), looking at the building; "Go into the vault room" = (4094, -3388). Way out: the open door on the yard side (east).
+  AFTER THE NEXT TEST: look in vise.log for "[LCK Yankton] depot, you at": it says for each depot tile if it is up, visible, on screen, alpha, off its spot.
+  STILL OUT: bushes, field plants, tree branches, icicles, wire mesh (see-through pictures: need a cut-out material of GTA 6, not looked into yet); a few small kinds of props that are not in the export. A model's pictures can also be in <name>+hidr.ytd: read now.
+  BUILD: bash research/joiny.sh (builds y4 = map, d1 = outside, d2 = inside, joins them in y5; "quick" only joins and makes the script). New slots word: "without <thing> ...".
+  CHECKED: files 0 bad | ray test 172 of 172, 0 wrong | the same one hole of 3 m2 | drive test 3 of 3 | walk test into the vault | script checker 0 errors | pretend game 0 wrong with 5 planted faults.
+  Way back to y3: game closed, empty the folder, copy y3/install/* and y3/lckmap.txt into it, y3/scripts/lckmap_yankton.luau into bin\scripts.
+
+NORTH YANKTON, FROM GTA V (y3) - SEEN IN GAME BY THE USER, "LOOKS REALLY REALLY GOOD"
+  EXPORT: Desktop\NYTEST (OpenIV, everything as it is). The Map Maker sees by itself that an export is GTA V (it has .ymap files). New source: source\Gta5.cs. It gives the same lists and models as the GTA IV reader, all the rest is the same.
+  WHERE: 89 own tiles, 273 MB, prefix lcky, in the open sea between Leonida and Liberty City: x 1150..4698, y -3700..-2608, z 5.6..76. Move from GTA V: (-1210, +1800, -64). Own folder mods\stream\lckmap_yankton, own script lckmap_yankton.luau: Liberty City is not touched.
+  GO THERE: Ctrl+Alt+N, and again to go back. Or VISE menu (Insert) > Extensions & Custom Menus > North Yankton: town / cash depot / back. It holds you still until the ground stands. Works in a car.
+  WORLD'S EDGE: VISE's examples give x -10156..4712, y -8574..10742 as the playable world. That is why the far mountains are left out.
+  LEFT OUT: far mountains and far ground (prologue02), tree cards, see-through sheets (tyre tracks, dirt), 4,026 shared props that are not in the export (list: y3\missing_props.txt), the dug grave.
+  GTA V FORMATS: ground materials mix 4 pictures by point colours: every triangle takes one, another than the main one only from weight 0.7 (else hard jagged patches). Placements can be stretched (scale). An interior's own turn is stored the right way round.
+  BUILD: bash research/city5.sh y3 2360 5880 -5480 -4380 -1210 1800 -64 ; python research/mkmap.py y3/install lcky_types 1500 ; python research/mkyank.py y3/install y3/scripts/lckmap_yankton.luau
+  CHECKED: check_own.py 0 bad | raytest_own.py all 89 files, 0 wrong | holes.exe: one hole of 3 m2 | drive.exe: west end to east end, town to depot, church to town can be driven | script checker 0 errors | pretend game (research/test_yank.py) 0 wrong with 5 planted faults.
+  Tools: research/v5.py (what an export holds), v5m.py (its materials), ground5.py (height at a place). y1 and y2 were first tries.
+  Way back: game closed, delete the folder and the script.
+
+MAP AND MINIMAP (minimap3) - NOT YET TESTED IN GAME
+  THE GAME'S MAP: levels.rpf/levels/americas/map/minimap.rpf, 1,204 drawable dictionaries, one a layer and 1024 m cell, points in world metres, no pictures. Name: minimap_<cell>_3d01_<layer>, cell n/s + 2 digits + e/w + 2 digits
+    (n = floor(y/1024)+1, s = -floor(y/1024), the same for e/w). The name's 64-bit hash is the file. 506 of 506 water tiles agree.
+  WHAT TEST 1 SHOWED: the 6 files that replace a stock tile were taken (so .zdd version 177 is right) and showed. The 32 with new names were registered by VISE (vise.log) but the map did not draw them.
+    The map makes its list of squares before VISE adds new files. Menu v284 fills the list in later (devnotes.txt, v284).
+  WHAT TEST 2 SHOWED (minimap2, city inside the squares' water files): the layer decides the colours. In a water file everything gets water shades and goes away when zoomed out.
+  WHAT WE ADD NOW (minimap3): the 38 files of minimap1 again, 19 terrain_std + 19 routes_std, 32 of them new names. NEEDS MENU v284 or newer.
+  FOR THE NEXT MAP: it must lie inside x -14336 to 7168, y -11264 to 13312, the squares the game's map has. New names are fine now.
+  COLOURS: the second point colour picks them: land 0x500, downtown 0x28000528, park 0x14000514, beach 0x1e00051e, highway 0x1e00, road 0x0a00230a, small road 0x14002814.
+  WHERE THE SHAPES COME FROM: coast and runways: GTA IV's radar (1.024 pixels a metre, centre 0 0); parks and beaches: the ground models' grass / sand textures; streets: paths.img (x y 1/8 m, z 1/64 m), widths measured on the radar.
+  MAKE AGAIN (or for the next map), in research\minimap: scan.cs -> flat.bin, tex.txt; trace.cs -> mesh.bin, streets.bin; mktile_v1.py <folder>; chktile_v1.py <folder> (rename both to mktile.py / chktile.py first; the ones with those names now make the water version). They expect the unpacked files in iv\ and mm\raw next to them.
+  CHECKED: all 38 read back from their bytes: shapes, boxes, addresses, triangle groups, stock shapes unmoved: 0 faults.
+  NOT KNOWN: whether the squares the menu fills in show at once. lckmodz-actions-log.txt says "map tiles: 3d01_terrain_std: 16 squares got their new file" when they were found.
+  Way back: game closed, INSTALL.ps1 -Undo, or delete bin\mods\stream\lckmap_minimap.
+
+GROUND IN BROKER (test19) - CONFIRMED
+  REPORTED: in Broker and Dukes the ground gives a dirt effect, the other islands do not.
+  CAUSE: every solid mesh has a ground type. The own tiles (all other boroughs) use 0x317b. Broker's meshes took the type of the wild land in each of the game's 163 files: 0x4288, 0x95f, 0x5def, 0x767b, 0x3053, 0x3657, 0x77be, 0x1c31.
+  FIX: python research/ground.py test18/both test19/both : 1,298 street meshes get 0x317b (4 bytes each), nothing else changes. If Broker is ever built again, run it again.
+    The Queens tiles had 0x317b already. If Dukes still has dirt north of about y -6570, the cause there is another one.
+  Way back: game closed, copy test18\both\*.zbn into mods\s21carloader\shared.
+
+SKYLINE (q7) - CONFIRMED
+  GTA IV's own far-away models, two kinds: 261 medium ones (lcks_*, 389 MB on disk, cells of about 256 m) and 98 simple ones (lckz_*, 42 MB, about 512 m). 804 tiles + 359 skyline models, 1,166 files.
+  HOW IT SWAPS (research/lckmap_queens.luau): all simple ones are up within 2.5 km of the city, medium ones within 950 m of me. A medium one is HIDDEN (not deleted) when all its tiles are up, a simple one when all its medium ones are up or hidden.
+    Broker stands in the game's own places: there a medium one shows when I am more than 1100 m from the middle of its 512 m place.
+    They stand 0.5 m and 1 m lower than the city, so that near and far do not flicker. ROOM is 1400 MB now, skyline and all.
+  NOT SOLID, but for a 4 x 4 x 1 m box 20 m under each (I did not want to risk a model with no solid shape).
+  LEFT OUT: sheets of lit windows (gta_emissive) and pictures with much see-through (bushes, fences): drawn solid they are black.
+  VIEW DISTANCE: 2500 m and 12000 m, in the types file, and the script asks for it once more. vise.log says for the first six what the game made of it ("skyline ... seen from").
+  BUILD: python research/sky.py (cells) ; bash research/city.sh s1 -700 3000 -1500 2500 364 -6848 115 (s3 the same; s2 and s4 with -2500 -300) ; bash research/join7.sh
+  CHECKS: 0 bad of 1163 files | ray tests 0 wrong | pretend game: no holes and never near and far together when standing still; driving: a few holes, none nearer than 430 m; whole horizon 45 s after landing in Midtown
+    | same view of Midtown near and far: pics/k_near.png, pics/k_mid.png | research/view_own.py showed small pictures black, that was the viewer, mended.
+  Way back to q6: game closed, empty bin\mods\stream\lckmap_queens, copy q6\install into it, q6\scripts\lckmap_queens.luau into bin\scripts.
+
+ALDERNEY (q6) - CONFIRMED
+  Same folder and script names as before, 808 files, 9.1 GB. 289 new tiles (lckn_*), 3.4 GB, biggest 34 MB; whole city 35.7 M solid triangles. lckn_ files are hard links, like lckm_.
+  GTA IV WAS MOVED: it is in <GTA4> now (was <GTA4>). The scripts in research point there (block_list.py, city.sh, make.sh). A second copy: E:\GTA4CE\GTA4.
+  Way back to q5: game closed, empty bin\mods\stream\lckmap_queens, copy q5\install into it, q5\scripts\lckmap_queens.luau into bin\scripts.
+  WHERE: 12 parts n1..n12 (research/parts_n.sh), GTA IV x -2400..-500, y -1000..2300, slots word "only nj_0 nj_docks": nothing but what Alderney's own lists place. World about x -1900..-210, y -7700..-4750.
+  THE TUNNEL: its ends are "mlo" things (rooms put together from parts, in nj_xref.ide). New: MapCore.cs reads those lists (City.Inner), the slots word "inside Gta_MILO01_TUN" takes them.
+    The subway tunnels are the same kind (subwayxr.ide, models exported): "inside" with their names would bring them in. Not done.
+  GROUND KEPT: NJ03ac3009, ground with the see-through "glue" material (list "Earth" in MapCity.cs, like the ball field in the Bronx).
+  BUILD: bash research/parts_n.sh ; bash research/join.sh
+  CHECKS: drive.exe now also stops at walls (0.75 to 1.6 m over the road): 11 of 11 bridges, joins and tunnel ends, and all 7 long ways through the boroughs can be driven | holes.exe: no open cracks
+    | check_own.py 0 bad of 805 | raytest_own.py 37 files, 0 wrong | script checker 0 errors | pretend game: never over 1300 MB, none twice, none left; nearest missing tile at 144 km/h: Alderney 294 m, tunnel 340 m.
+  TOO FAST FOR IT: a plane at 396 km/h across Midtown gets within 19 m of a tile that is not there yet.
+  KNOWN HOLES: the canal in the south (world x -1486..-980, y -7065..-6960) has no bed in GTA IV either; holes in roofs with rooms below (interiors are out); a few of 4 to 80 m2, list in q6/holes.txt.
+
+ALGONQUIN (q5) - CONFIRMED
+  Same folder and script names as before, 519 files, 5.7 GB. 287 new tiles (lckm_*), 3.7 GB, biggest 33 MB; whole city now 23 M solid triangles.
+  The lckm_ files in the play folder are hard links to the ones in q5 (no second copy, the disk is nearly full: 13 GB free). Deleting one side leaves the other whole.
+  Way back to q4: game closed, empty bin\mods\stream\lckmap_queens, copy q4\install into it, q4\scripts\lckmap_queens.luau into bin\scripts.
+  WHERE: GTA IV x -1000..640, y -1300..2300, up to where Queens, Broker and the Bronx begin; 15 parts m1..m15, list in research/parts_m.sh. Same move. World about x -640..1000, y -8150..-4550.
+  Alderney is left out by the slots word "skip nj_0 nj_docks"; Happiness Island (nj_liberty) is in. All 12 district folders and txr (manhatxr.img) exported, nothing of txr missing.
+  x1 AND x3 (Bronx) WERE BUILT AGAIN: they hold the end of the Northwood bridge, which is Algonquin's; that closes the old hole at world (648, -5078).
+  THE SCRIPT IS FASTER: before, one tile a quarter second came or went once memory was full. Now up to 3 start and as many as needed go in one look. Real loading time: 0.5 s for every tile
+    (277 tiles in vise.log). Pretend drive in Midtown: nearest missing tile at 144 km/h 359 m (before 164), at 252 km/h 147 m (before 10). A fast plane, 396 km/h: 65 m.
+  VIEW: Midtown is so dense that ROOM 1300 MB is full at about 400 to 550 m (research/room_own.py). Farther buildings are not there until I get closer. ROOM 2000 would give 600 to 700 m, not tried in game.
+  BUILD: bash research/parts_m.sh ; bash research/join.sh
+  CHECKS: drive.exe (new) follows the ground a metre at a time: 12 of 12 ways can be driven (research/drives.txt): Broker Bridge, Algonquin Bridge, Northwood bridge, all three arms of the East Borough Bridge,
+    Colony Island, Algonquin south to north | holes.exe: no open cracks | check_own.py 0 bad of 516 | raytest_own.py 44 files, 0 wrong | script checker 0 errors | pretend game: never over 1300 MB, none twice, none left.
+  KNOWN HOLES: one of 107 m2 by the east shore road at world (651, -6850); water without sea bed beside the Broker Bridge (811, -7222); a few of 3 to 20 m2, list in q5/holes.txt.
+  LEFT OUT: interiors, subway stations, plants, props that are no plain models.
+
+THE BRONX AND THE ENDS OF BROKER (q4) - CONFIRMED
+  Same folder and script names as Queens (below), 232 files, 2.4 GB. It replaces q3. Log lines now start with [LCK City].
+  Way back to q3: game closed, empty bin\mods\stream\lckmap_queens, copy q3\install into it, q3\scripts\lckmap_queens.luau into bin\scripts.
+  THE GAP: Broker roads whose middle is in Broker but whose north end hangs over Dukes had no collision (Broker's is only put within 120 m of a stock collision file).
+    Fix: part j1 = 23 own tiles with only those ends (slots word "ends 85 x0 y0 x1 y1"). They repeat Broker's surface at the seam, so they stand 2 cm higher (z 125.02): no flicker.
+  THE BRONX: GTA IV x1 300..620, 400..1260 | x2 620..780, 670..1260 | x3 200..950, 1260..2300 | x4 950..1700, 1260..2300. World about x 564..2064, y -6448..-4548. 101 tiles.
+  ALSO NEW: things seen from exactly 300 m are in now (runway markings and lights, airport signs, but STILL MISSING in Broker, reason not found yet: fire station e_fsttion_bkn world (1365, -6666), dmb_pubbuildE_bkn (1207, -6526));
+    the ground of the ball field wi1_baseball (its material is a see-through one, normally left out; list "Earth" in MapCity.cs).
+  MEMORY: with NEAR 900 up to 2.05 GB would stand at once; Queens was proven at 1.27 GB. So the script has ROOM = 1300 MB: nearest first, the farthest tile goes when it is full.
+    At the fullest places tiles come up at about 700 m instead of 900. If far parts pop in too close and the game runs well: raise ROOM.
+  BUILD (about 1 minute): bash research/parts.sh ; bash research/join.sh          one part: bash research/parts.sh x1 lckx_a 300 620 400 1260 128
+  CHECKS: holes.exe: no open crack between boroughs above the sea; the gap is closed | seam.py on all joins: the few big steps are the rock face at (1320, 267) and sea bed
+    | check_own.py 0 bad of 229 | raytest_own.py on 37 files, 0 wrong | VISE's script checker 0 errors | pretend game: never over 1300 MB, none twice, none left behind, all within 700 m stand.
+  KNOWN HOLES: the end of the bridge to Algonquin (world 641..690, -5087..-5042; its base belongs to Algonquin, not exported) | the roof of the factory (1556..1595, -5401..-5376; an interior)
+    | docks edge (1589, -5792) | small ones of 3 to 10 m2, list in q4/holes.txt. Interiors (107 pieces) are not in.
+
+ALL OF QUEENS (q3) - OUR OWN MODELS, PLACED BY OUR OWN SCRIPT - CONFIRMED
+  GTA IV x 620..2900, y -300..1260 (five parts, see BUILD), same move as Broker (364, -6848, +115). World x 984..3264, y -7148..-5588. 105 tiles, 5.4 M solid triangles, 1.2 GB, biggest 32 MB.
+  Where: MyDevKit-play\bin\mods\stream\lckmap_queens (108 files) and MyDevKit-play\bin\scripts\lckmap_queens.luau. Way back: close the game, delete both. Broker (s21carloader) is not touched.
+  Test: the same way as Broker (Load ALL hidden interiors, Mini Game Island 5), wait a little, then go NORTH about 170 m from the landing spot.
+  Log: bin\vise.log, lines with [LCK Queens]. "stands after .. s, solid shape: true, came .. m off its spot, now 0.000 m" = good. "does not know this model" / "does not load" / "no object came" = tells which step fails.
+  HOW IT WORKS
+    .zdr      our models WITH THEIR SOLID SHAPE INSIDE (root +0xc8: type 6 list of type 5 meshes, own frame, no name fields at +0x138/+0x148)
+    .ztyp     one entry a tile: own box, seen from 1500 m, flags 0x1020000, physics name = own name. VISE loads it for good at the start ("requested a permanent MapTypesStore reference")
+    HEIGHT    VISE::_CREATE_OBJECT needs z + the lowest point of the tile's entry (last number of each line in the script). Search 80 m round the spot, or a tile is missed and made again.
+    .luau     loads the nearest tiles first, 3 at a time, puts each one at its exact spot and freezes it. Up at 900 m, taken away at 1150 m (NEAR and FAR at the top of the script).
+    Loose files start with 16 bytes: RSC8, version + 0x1f00, first size | version >> 4, second size | version & 15. Models 177, types file 2.
+  NO .zmap: VISE replaces a stock map file only when the version is the stock one; 2 was wrong, the right one is unknown and may be 0, which VISE never takes.
+  BUILD: q2: mkown.py q2/slots.txt lckq_w2 620 1520 270 670 364 -6848 125 128 ; city.sh q2 620 1520 270 670 364 -6848 115.  The same for q3a lckq_a 780 1520 670 1260 (128),
+    q3b lckq_b 1520 1900 270 1260 (128), q3c lckq_c 1900 2900 270 1260 (220), q3d lckq_d 1700 2900 -300 270 (220). Then all .zdr and own.txt lines into q3/install,
+    mkmap.py q3/install lckq_types 1500 ; mkscript.py q3/install q3/scripts/lckmap_queens.luau
+  CHECKS DONE: check_own.py 0 bad | raytest_own.py 105 files, 0 wrong | seam.py: no hole between the parts, one 2 m hole at the Broker join (1447, -6585) | overarea.py: nothing of the switched-on island over 107 m
+    | VISE's script checker 0 errors | the script run in a pretend game (test_script.py, play.luau.org): none twice, none left behind. It found one fault (a tile left behind), fixed.
+  PROVEN IN GAME: models up to 32 MB load through VISE in about half a second, and the shape inside is solid.   Log of test 1: q3/run1/vise.log, read with research/shift.py
+  LEFT OUT: plants, props that are no plain models, far/night things. The strip x 620..780 north of y 670 belongs to the Bronx side.
+
+ALL OF BROKER (test18) - INSTALLED, CONFIRMED, NEXT TO PART 1 (test15)
+  GTA IV rectangle x 640..1700, y -960..270, moved by (364, -6848, +115). Streets about z 120 to 160. You land at (1464, -6744, 149.5), near GTA IV (1100, 104).
+  It replaces test17 (the north is in it, 27 m higher, other place). 8,391 things, 5.18 M triangles. No tree or hill reaches through it. 596 MB.
+  NOT SOLID, on purpose: the ends that hang more than 120 m past the island's solid ground: far west end of the bridge, road ends past GTA IV y 264 in the north, seabed in the south.
+  LEFT OUT (as before): plants, 284 kinds that are no plain models, 118 kinds of small things with too many triangles, far/night things.
+  11 model places: the four big ones 06, 07, 10, 11, two in the south 14, 15, four cable models (small boxes) and _x (its box covers everything).
+  HOW IT FITS (limit: a model under 64 MB; 63.3 is the biggest now, 62 was proven in game):
+    - picture places are moved by whole repeats so they take 4 bytes instead of 8; equal points are kept once
+    - pictures sharper than 200 points a metre are kept at half size; rare ones sit on at most 7 shared sheets
+    - walls and roads stay in the big boxes; a full tile gives its DENSEST small things (air conditioners, lamps, aerials) to the cable models. What hangs on those can blink near by.
+  VANISHING: research/seen2.py, 1500 cameras at the same spots for every build: 3 % hidden within 80 m (test17: 0.7 %). Don't trust seen.py for small differences: only 120 random spots.
+  SOLID: 163 terrain files. Edge pieces are placed first: 95 % within 55 m of their file, farthest piece 119 m.
+  Make it: B=teleno_ss02_06,teleno_ss02_07,teleno_ss02_10,teleno_ss02_11,teleno_ss02_14,teleno_ss02_15,telnov_man_pylon_cable_03_3,telnov_man_pylon_cable_03_4,cablemesh_tn_st_02_05_1,cablemesh_tn_st_02_05_4,teleno_ss02_x
+           python research/mkslots_ter.py test18/slots.txt $B 640 1700 -960 270 364 -6848 3 1115000 880000
+           bash research/city.sh test18 640 1700 -960 270 364 -6848 115          python research/merge.py test18/both test15 test18
+  Checks: raytest 163 of 163, trial build + whole.py 250 of 250. check_city says 3 BAD, all explained: 11,449 not solid = the hanging ends above; 4 extra triangles = billboard bkn2_imrich.
+  FULL NOW: that island's four solid squares are used up by Broker. Queens and Bronx need another place in the sea.
+  GO BACK to test17: game closed, empty mods\s21carloader\shared, copy test17\both into it, landing line in lckmodz-island-5.txt: stand 1300 -7036 122.3
+
+BROKER PART 2, SECOND VERSION (test17) - NORTH ONLY, SOLID
+  Same rectangle, moved by (204, -7052, +88) instead of (430, -7050, +55). Streets about z 113 to 124. Go there as below; you land at (1300, -7036, 122).
+  WHY test16 WASN'T SOLID: three maps share that spot (the soap set, a second set, a diner), each with its own collision files. Only the soap set is on: the game opened
+    31 of my 73 files, never the other 42. My landing street was in one of those 42. LESSON: a collision file only loads when ITS OWN map is on (research/opened.py shows it).
+  WHAT IS SOLID THERE FOR SURE: the terrain. Its archives: levels.rpf/.../map/terrain/s13_e01_s16_e04/ s14_e03, s14_e04, s15_e03, s15_e04. 231 collision files, about 70 m
+    each, no gaps, over x 1024..2048, y -7680..-6656. In test16 I stood at z 69.3 where that terrain is z 68.7: so those files are used. They carry the city now.
+    Each also has 80 terrain models: many more places for our models later. That square can hold nearly all of Broker (1.06 x 1.44 km).
+  THE TREES: 28,889 trees and bushes from 293 map files (..._instance_placement.rpf). The loader refuses map files, so they stay, under the city. Tops up to z 119.
+    research/trees.py reads them (64 bytes a tree), research/fit_trees.py finds the place with the least height. Seen from the edge, the forest is still there below.
+  3,835 things, 2.24 M triangles, all solid, at most 113 m from the file that carries them (half: 0 m). 79 collision files. Tiles 26 to 59 MB.
+  Make it: python research/mkslots_ter.py test17/slots.txt teleno_ss02_06,teleno_ss02_07,teleno_ss02_10,teleno_ss02_11,teleno_ss02_x 820 1560 -280 270 204 -7052
+           bash research/city.sh test17 820 1560 -280 270 204 -7052 88          python research/merge.py test17/both test15 test17
+  Checks (all good): check_city.py (now also trees and terrain), seen.py (0.2 % hidden), raytest.py 79 of 79, carried.py, trial build + whole.py 166 of 166.
+  GO BACK to test16: game closed, empty mods\s21carloader\shared, copy test16\both into it, landing line in lckmodz-island-5.txt: stand 1526 -7034 89.3
+
+BROKER PART 2, FIRST VERSION (test16)
+  GTA IV rectangle x 820..1560, y -280..270, everything moved by (430, -7050, +55). Streets about z 80 to 91.
+  It stands on the hidden "soap set" island (telenovela_streetscene_02), models in levels.rpf archive f40073e1670ad1cc (.../sea_01/sea_tr_merged).
+  GO THERE: 1. menu > World > Interiors > Load ALL hidden interiors, wait until it says done.   2. menu > Teleport > Mini Game Island 5.
+    You land on a street at (1526, -7034, 89). Two new files in MyDevKit-play make this work: lckmodz-ipls.txt (the island's key 0xe092a3f4af225fd5) and
+    lckmodz-island-5.txt (landing spot + the film set kept off: 0x2de10883 -> 0xb6152ec3). Recording -> island 5 in the menu writes over that second file!
+  3,835 things, 2.25 M triangles, 5 tiles (31 to 62 MB), 73 collision files, 30 old models emptied. Drawn = solid = GTA IV within 1.5 mm.
+  PROVEN by test16: the key switches the island on; tiles up to 62 MB load. WAS NOT PROVEN before: (b) that its collision files load with the film set off,
+    (c) ground farther than 125 m from a collision file (19 % of it, at most 222 m) being solid, (d) tiles over 31 MB (cars of 41 to 56 MB are installed the same way).
+  KNOWN: 9 small old props of the film set may stick out of the ground. 5 % of the rectangle has no ground (water, or things not there as plain models).
+  THE PICTURE LIMIT: a model holds about 155 pictures, this part needs up to 853 a tile. source\Sheet4.cs puts the rare ones together on 2048 sheets, at most 7 a tile;
+    the "rest" tile (its box covers all others) takes the pictures the others share. At most 0.9 % of a tile's surface now has a stand-in picture.
+  THE SIZE LIMIT: the loader stores files in pieces of 32 MB. Two pieces is what the big cars have, three has never been seen: keep a model under 64 MB.
+  Make it: python research/mkslots_sea.py test16/slots.txt teleno_ss02_06,teleno_ss02_07,teleno_ss02_10,teleno_ss02_11,teleno_ss02_x
+           bash research/city.sh test16 820 1560 -280 270 430 -7050 55        python research/merge.py test16/both test15 test16   (both parts in one folder)
+  Checks (all good, 27 Dec): check_city.py, seen.py (hidden: 0.0 %), raytest.py (73 of 73), trial build + whole.py (160 of 160 files whole)
+  GO BACK to part 1 only: game closed, empty mods\s21carloader\shared, copy test15\install into it; delete the two lckmodz files above.
+  WHY NOT ALL OF BROKER: the island's collision files only cover its north; farther out the ground would be drawn but not solid. All of it at once was 48 % solid.
+  IDEA FOR THE REST: VISE (MyDevKit-play\bin) says it takes loose .zmap / .ztyp / .zdr files from bin\mods\stream: own map, own boxes, collision inside each model
+    (needs archetype flag 0x1000000), no slots needed. Never tried yet: start with one building.
+  LIMIT ADJUSTERS: fastman92's is for GTA III to V only. 6mods.json (gameconfig pools) is already installed in mods, the same file; not known if anything reads it.
+    It raises how many objects fit, not the pictures in a model. "Project RevIVe" zip is only a link to an unknown download site: don't use it.
+
+BROKER PART 1, SECOND VERSION (test15) - INSTALLED, CONFIRMED IN GAME
+  WHY PARTS TURNED INVISIBLE: the game hides a model by the box of the SLOT it was put in, not by our model's size. test14 used five thin overhead cables, 45 m under the
+    streets: look level and the box is out of view, so the whole tile goes. It was not memory (the log shows no part was thrown out and loaded again).
+  THE FIX: slots whose own boxes stand round the streets. The Futuristic City's tower blocks do (z 47 to 239), and each stands there once, unturned.
+  GTA IV rectangle x 980..1300, y -650..-250, everything moved by (152, -5760, +173). Streets about z 185 to 208.
+    7 tiles in 7 tower models + 4 far copies (big things once more, small pictures, 4 cm behind the real surface) in slots seen from 500 m.
+    The old towers are gone: their models are ours now, 13 more models that reached over z 180.5 are emptied, and their collision is cut off at z 180.5.
+  Go there: menu > Teleport > FUTURISTIC CITY (not the Dezombifier any more). You land UNDER Broker at z 164: fly straight up about 25 m, to z 190 or more.
+  Make it: python research\mkslots_fut.py test15/slots.txt 180.5
+           bash research/city.sh test15 980 1300 -650 -250 152 -5760 173
+           bash research/trial.sh test15          (adds the block's prop version, tries the loader's builder in the scratch folder, checks every file is whole)
+  Checks:  check_city.py test15 980 1300 -650 -250 152 -5760 173     ALL GOOD (1,774 things, drawn = solid = GTA IV within 1 mm)
+           raytest.py on every .zbn                                  27 files, 0 wrong
+           seen.py test15 ...  (would the game hide it? 120 cameras on the streets) hidden within 30 m: 4 %. The same test on test14: about 67 %.
+  KNOWN WEAK SPOT: north-east corner (x over 1255, y over -6145). The city has no model there, so no slot: things there can still vanish (about 6 % within 80 m).
+  KNOWN: 3 small old things stick up through the ground near (1298, -6337), 6 m at most.
+  Pictures: GTAXD and RAILWAY are in. Still not exported: BM_ATM.wtd, BM_DISPLAYS.wtd (cash machines, shop displays).
+  ROOM: a file may be no bigger (packed) than from its own start to the end of the archive (141.5 MB). research\room.py measures it for collision files, mkslots_fut.py
+    sets how many triangles each may carry. "would run past the archive" from s21build means that file, not the total.
+  Not proven until tested: the distance rule (from the model's middle or its place), and memory (tiles 157 MB + far copies 38 MB, test14 had 142 MB).
+  To go back to test14: close the game, empty mods\s21carloader\shared, copy test14\install into it.
+
+BROKER PART 1 (stage 5a, test14)
+  GTA IV rectangle x 980..1300, y -650..-250, everything moved by (1064, -6059, +193). So block 06 stays at (2222, -6506) but higher.
+    Lowest thing z 201, streets about 210 to 220, tower roofs z 295. The city below is 8 m or more under it everywhere (its top there is z 196).
+  1,769 things, 1,186,014 triangles. 5 tiles in the 5 cable models (surv_city_cables_02_0 to _4), 24 to 29 MB each, 154 parts each.
+    Solid ground shared out over 24 of the city's own .#bn files. All 30 files (the block as a prop is still there too) = 108 MB more in the loader's patch.
+  Go there: menu > Teleport > Freedom City Dezombifier, wait for the city, then fly up to about (2222, -6506, 240).
+  Make it: python research\mkslots.py test14/slots.txt 980 1300 -650 -250 1064 -6059      (slots, and how high it has to be)
+           bash research/city.sh test14 980 1300 -650 -250 1064 -6059 193                  (LCKMapMaker.exe --city, source\MapCity.cs, 15 seconds)
+  Checks:  python research\check_city.py test14 980 1300 -650 -250 1064 -6059 193  (drawn = solid = GTA IV, trees, ground covered, room above the city)
+           raytest.py on every .zbn     view_city.py test14 <png> <eye> <look>  (a picture of the finished files: LOOK AT IT, it showed the missing roads)
+  NOT PROVEN until tested in game: (a) does a tile vanish when looking level or up (the cables' own boxes end at z 166, the streets are 45 m above),
+    (b) is the ground solid this high and out at the edges, (c) memory: five models of 27 MB.
+  If the ground is not solid somewhere: write down where. s21carloader.log says which parts the game opened.
+  LEARNED: GTA IV's ROADS and many roofs have flag 0x2000. Never leave things out by that flag. Now by material: decal, wire, trees, night lights stay out.
+  Stock models have up to 161 parts, one for each picture. A tile with more pictures: the rarest ones (at most 1.6 % of the surface) take the nearest colour.
+  MISSING, TO EXPORT WITH OPENIV:  pc\data\cdimages\gtxd.img  -> Desktop\gta4maps\GTXD   and   pc\data\maps\props\industrial\railway.img -> gta4maps\RAILWAY
+    (brook_new_roads, east_freeway, east_ltrain, east_rooftops, RAILWAY .wtd: some roads, rail tracks and water tanks have a stand-in picture until then.)
+    GTA IV's .img files are locked: the program can't read them itself.
+  Not in yet: trees (see-through pictures), 1,311 props that only exist as .wft (lamps, bins, fences, benches), overhead wires, stickers, see-through railings.
+  The whole of Broker: near things 5.4 million triangles in big models + 4 million in small ones, about 9 times part 1. One set of 5 slots can't hold that.
+  Tallest thing round the city: 7 copies of ONE backdrop tower (sea_cargo_02_a_sscr_3_distant_structure_002), tops z 222 to 279, all outside part 1.
+    They stand where the next parts would go. That model can be replaced, so they could be taken out, or everything goes up to z 285.
+  Map files: all three archives with .#map files are refused by the loader, not only 413965.... A ready-made patch in the same space came out 1 % too big and
+    would need a fake car. Dropped.
+
+WHY THE BLOCK WASN'T SOLID (test10, 11 and 12; fixed in test13)
+  The search trees. A branch node holds HOW FAR TO SKIP (the number of nodes in it, itself included), not the place to skip to.
+  True for all 195,224 branches in the stock files looked at. Ours held the place, so the game jumped past nearly all the triangles.
+  Our checkers had the same wrong rule, so they said it was good. LESSON: a checker must be run on stock files too, and be right there.
+  research\raytest.py <file> [first own piece] shoots at a collision file the way the game does. Stock: 60 of 60 right. test12: 29 wrong. test13: 0 wrong.
+  research\skip_rule.py tells which rule a file uses.   research\mesh_cmp.py sets ours beside the stock meshes.
+  test9 (one solid building) had the same fault in its box tree and still worked, by luck.
+
+THE OFFSHORE BLOCK (stage 4, test12 and test13)
+  Go there: menu > Teleport > Freedom City Dezombifier, wait for the city, then Fly / noclip up to the block.
+    The block floats just above the zombie city: middle (2222, -6506), lowest ground z 171.7, roofs up to z 200. You arrive at (2071, -6597, 151).
+  How the game loads islands: a mini-game map is switched on with a map state request (key 0x1b905343 -> 0x24fa5b00). Nothing is spawned.
+    The game then streams its own map, model and collision files. So our block sits in two of those files and comes with the island.
+  All in pack/shared_minigame000/shared_minigame000.rpf, archive fbd1fe32ad3be835:
+    looks : 769df7a089ba4952 (surv_city_cables_02_3, overhead street cables), loader type 2, stands at (2223.375, -6486.8926, 157.74527), not turned
+    solid : a15fd3042beb6904 (a stock .#bn = the collision of the streets below), loader type 6. Its 2 stock pieces are kept, our 14 are added.
+    frame : 597ca04091028602 (a_tj_dc_outer_wall), only read, as the pattern for our model. The frame needs the plain material: research\frames.py finds them.
+  .#bn = a type 6 set of type 5 meshes at their REAL place in the world (+0x40, +0x50, +0xa0 = middle), all places unturned, flags 3e.. 403ef307 = hard ground.
+    Map meshes also have what no prop has: +0x138 names (64 bit), +0x140 how many, +0x148 runs (uint16 which name, uint16 how many triangles), +0x144 count of
+    those numbers. True for all 287 stock map meshes looked at.
+  Make it: LCKMapMaker.exe --map <GTA IV> <gta4maps> og_bs3blk06* <GTA 6> <s21build.exe> <out folder> <name> <log>      (source\MapSlot.cs)
+  Checks: check_map.py <zdr> <virt> <zbn> <stock .#bn> og_bs3blk06 2222 -6506 171.7   and   in_patch.py <patch> <virt> <file>   (both must say good / WHOLE)
+  Only s21_pack_shared_minigame000_shared_minigame000.carpatch is new; all other patches stay the same.
+  Map files (.#map) of this island CANNOT be replaced: the loader refuses archive 413965a93c24dcf8 ("column 2B551F38BCA38F34 is not known...").
+    That is its safety check, leave it. So we can only use places where a stock model already stands.
+  Next place to try: aaa21e34bb361e9c (sea_cargo_02_a_sscr_3_distant_structure_001_cln), a building north of the city, box 180 x 90 x 45 m, stands twice:
+    (2080.6, -6186.0, 145.5) and (2236.6, -6089.5, 148.7). Big enough for the block, but no collision file within 230 m. Not known if one would load there.
+  NOT PROVEN until tested in game: (a) that the new solid pieces are used, (b) that the block stays visible when looking steeply up
+    (the game may go by the cables' own box, z 150 to 166), (c) the reflections: they may still show the cables.
+  Why the prop version wasn't solid: the same search tree fault. Fixed too, not tested in game yet.
+  Where the bale can be spawned: near its own area first, then it works everywhere, also on the beach. (Seen, not proven.)
+  Go back from Broker part 1 to the single block: game closed, empty the installed "shared" folder and copy everything from test13\install into it.
+  Remove only the offshore block: game closed, copy test11\mods\s21carloader\shared over the installed one and delete lckmap_block06.zdr and .zbn there.
+
+THE TEST BUILDING
+  GTA IV model : og_bs3blk06buildout ("A. Type Fire Door Corporation"), 19.1 x 17.7 x 11.2 m
+  Borrowed prop: prop_am_coke_bales_coa_raid_01a  key 0xfea9400351925f69  (the mission bale)
+  Prop's folder: levels/americas/props/level_design/am_ld_drugs
+  Installed in : Desktop\MyDevKit-play\mods\s21carloader\shared   (shared.json, the model .zft, lckmap.txt). Since test10 the block is in there, not this building.
+  Remove it    : close the game, delete that "shared" folder. DO THIS BEFORE PLAYING THE BALE'S MISSION.
+  Spawn it     : Props page > Previous prop once (LCK Map: prop_am_coke_bales...) > Spawn prop > walk back 30 m
+  Before spawning the solid one, lckmodz-tune.txt needs at its end:  PROP_AHEAD 20  and  PROP_Z -1
+    (the menu spawns 3 m ahead, and the building reaches 9.5 m from its middle: I would be shut inside).
+    Take both lines out again for normal props. If stuck inside: teleport or fly out.
+  After spawning press "Freeze prop on / off", so it can't be pushed or tip over.
+  Go back to the version that is not solid: copy test8\mods\s21carloader\shared over the installed one (game closed).
+  Don't use "Mission Loot Ball": it is the same bale, attached to the player.
+
+THE PROGRAM (folder LCKMapMaker)
+  LCKMapMaker.exe        source\Prop6.cs = writes the model, source\Solid6.cs = makes it solid, source\PropMod.cs = writes the "shared" folder
+  source\shared\         parts reused from LCKCarMaker, unchanged
+  research\              Python checks (names below)
+  test5 wall, test6 crane, test7 bale with missing walls, test8 bale GOOD (not solid), test9 bale SOLID, test10 whole block (crashed), test11 WHOLE BLOCK as a prop, test12 OFFSHORE (not solid), test13 OFFSHORE + PROP with the solid fix, test14 BROKER PART 1 (+ the prop)
+  Make a building:
+    LCKMapMaker.exe --prop <GTA IV> <gta4maps> <building> <GTA 6> <mods folder> <name> [s21build.exe] [log] [slot] [slot folder] [out folder]
+  Make a block: the same, with a * after the start of the names:  og_bs3blk06*   (source\Mesh6.cs = solid mesh)
+  Build the program: C#5, C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe, all files in source\ and source\shared\,
+    -main:LckMapMaker.Program -target:winexe, switch.dll as a resource
+
+FOLDERS
+  GTA IV <GTA4> | export Desktop\gta4maps (one folder per area: all of Broker, Queens, Bronx, and the street props are there) | GTA 6 <GTA6> | OpenRAGE Desktop\openrage-v0.7.0-windows-x86_64
+
+THINGS LEARNED THE HARD WAY
+  1. Being in the menu's prop list does NOT mean a prop can be spawned (and props.meta calling its file "permanent" doesn't either).
+     Refused: prefab_sqr_concretewall_wall_02, prop_am_crane_port_02b.
+     Works:   prop_am_coke_bales_coa_raid_01a, prop_am_vending_water_01a.
+  2. Missing walls: all part records must lie in ONE block, 160 bytes apart (part 80 bytes, then its points record 80 bytes).
+     Write all materials and pictures first. Otherwise the game drops every second part. The program now refuses such a file.
+  3. Part ID numbers: the low 9 bits must be zero.
+  4. Breakable props (.#ft) keep the model behind the pointer at +0x18, and every point must hang on a bone
+     (the bale: bone 6 "Blocks"). Plain props (.#dr) start at 0 and have no bones. Loader type: 2 = .#dr, 3 = .#ft.
+  5. Whole 64 KB blocks count as one page piece; a leftover counts as a second.
+  6. Clear old graphics addresses by a known list only: a hash can look like an address.
+  7. Use mods\s21carloader\shared\shared.json, not a normal mod folder: a mod folder adds a phantom car to the car list.
+  8. The game hides a prop by the prop's own box and view distance (bale: 3 x 3 x 4 m, 400 m), not by our model's size.
+
+HOW SOLID WORKS (inside the breakable prop's own file, .#ft)
+  The .#ft holds the solid shape itself. (The separate .#bft is probably only for reflections, not checked.)
+  root+0x10 -> weight record; its +0x20 -> the whole shape (type 6): +0x70 list of pieces, +0x78 and +0x80 places (64 bytes each),
+    +0x88 flags (16 bytes each), +0x90 lookup by ID (leave alone, keep the IDs), +0x98 count, +0xa0 search tree
+  root+0x28 -> bodies, 80 bytes each: turn, place, inertia, weight, shape, flags. root+0x20 -> break groups, 112 bytes each from +32,
+    strength at +8 (half float, -1 = never breaks), bone at +96
+  Box piece (type 3): +0x14 radius, +0x20 half size, +0x2c margin = smallest half size / 4 (at most 0.04), +0x30 minus half size,
+    +0x4c surface (0x9e0 = breeze block wall), +0x60 inertia for 1 kg, +0x6c volume. True for all 1,400 stock boxes looked at.
+  Flags 0x3e = solid for people, cars and bullets (going by which stock pieces have it).
+  Bale: 106 pieces, 102 of them boxes I can use. Pieces 103-105 are measured from another bone: don't use them.
+  Search tree: 2 x pieces - 1 nodes of 16 bytes (low, high, number, 1 = leaf / 0 = branch with HOW FAR to skip), like GTA V.
+  Solid6.cs finds the flat walls, takes the 102 boxes that close most, 30 cm thick; ramps become 15 cm steps. The inside is hollow.
+  102 boxes is the limit of this prop: one building fits, a whole block does not. The block uses the game's mesh shape instead (below).
+
+THE BLOCK AS A PROP (stage 3, test11, still installed beside the offshore one)
+  GTA IV "block 06": names og_bs3blk06*, 13 models, 52,360 triangles, 71 pictures, 69 parts, 12.13 MB, 82.9 x 102.0 x 28.5 m, ground slopes about 9 m.
+  Spawn: same bale prop. lckmodz-tune.txt needs  PROP_AHEAD 75  (it reaches 74 m from its spot). Freeze it at once.
+  WHERE: the bale's name was known at (-303, 638), (-934, 825), (-1368, -314) and (-763, -1167), but not at (2121, -462). So the place matters:
+    if it says "no such prop model", go nearer to one of those. Teleporting is fine. The bigger file is NOT what made it refuse.
+  Spawn it with the LCK Map entry in the prop list + Spawn prop, then Freeze. NOT with "Mission Loot Ball (on me)": that one ties it to the player.
+  THE CRASH (test10): 0x80000003 at game +0x4da6315 = the game's own check "is this address inside the file". The mesh record is 0x150 long, not 0x140:
+    the game also looks up addresses at +0x138 and +0x148 (0 in all 362 stock meshes). Ours were 16 bytes short, so it read our next bytes as an address.
+    research\check_load.py <zft> follows the game's own loading steps and finds this: test10 42 faults, test11 / test9 / stock bale 0. RUN IT ON EVERY NEW MODEL.
+    The crash report is in MyDevKit-play\logs\play.log (from "first-chance exception"); register rdx held the wrong address.
+  How to read the loader's log: s21_levels part 33 = the bale's archive list, part 34 = the model. No part 34 = the game never opened the model.
+    (Those numbers are for the 13 cars there are now: research\patch_parts.py lists them.)
+  Go back to the single solid building: game closed, replace the installed "shared" folder with test9\mods\s21carloader\shared.
+  NOT PROVEN until tested in game: (a) solid meshes inside a breakable prop, (b) 69 parts in one model (most in a stock prop 34, in a working car 46),
+    (c) the block may vanish when its middle is off screen (size record below).
+  Left out by rule: far-away models (seen from 300 m or more), timed objects (night lights), objects with flag 0x2000 (see-through stickers),
+    and the emissivenight parts. Not exported yet: fences, bins, lamps, trees (187 kinds).
+  8 pictures are see-through in GTA IV (railings, fences, roof trim, about 4,800 triangles): drawn as solid panels for now.
+  Picture rooftar01_e (8 triangles) is in east_rooftops.wtd, not exported: rooftar01_ebns stands in.
+  Solid: 14 meshes hold every drawn triangle. 88 boxes stand wholly behind the big walls as a backup, should the game not take the meshes.
+  The bale's pieces 0 and 104 can't be moved, so the block is shifted 12 m until they are inside a building (the program finds the spot).
+  Solid ground: mesh shape, type 5 (first byte 05, second 41). Stock files only have it in plain props (.#dr), never in breakable ones: NOT PROVEN there.
+    +0x84 and +0xd0 points, +0xd4 triangles, +0x88 triangles (16 bytes), +0x90 step = half box / 32767, +0xa0 middle, +0xb0 points (3 x int16),
+    +0xf0 surfaces (8 bytes each), +0x118 surface number per triangle, +0x120 surfaces count, +0x130 search tree (leaf = first triangle, 1-4 of them)
+    Triangle: 3 edge bytes, 0, 3 corners, 3 neighbours (uint16; none = ffff). Edge byte = angle between the faces / 180 x 255 if it bends outwards, else 0.
+    Edge n runs from corner n to n+1. The box is 1 mm bigger than the points, margin 5 mm. Biggest stock one: 4,522 triangles.
+    Every box in the search tree is 5 mm bigger than its triangles. All other bytes of the record are the same in 362 stock meshes.
+  Size limit of a replaced model: about 14 MB packed (the archive's end). Bigger than the bale's own 2.2 MB is fine: the loader's
+    pieces only answer at their own starting points, so props after it stay whole.
+  The prop's size record (box, view distance 400 m): levels/americas/props/level_design/am_ld_drugs_metadata, entry am_ld_drugs, loader type 74,
+    bale at 0x1498: view distance +0x20, box from +0x28. The loader can replace it, but my copy packs 1,088 bytes too big for the archive. Unsolved.
+
+CHECKS TO RUN EVERY TIME (all in research\)
+  check_ft.py <zft> <wdr>          every triangle against the GTA IV original
+  view.py <zft> <png>              four sides with back faces hidden (draw_ft.py shows both sides, so it hides faults)
+  uniform.py <zft>                 parts in step (rule 2)
+  check_solid.py <zft> <png>       solid against drawn from five sides, and whether a person can walk in
+  check_tree.py <zft> <older zft>  search tree against trying every piece; lists what changed
+  make.sh <test folder>            builds the program and the Broker building
+  ft_bytes.py <zft>                only the expected bytes of the stock prop changed
+  s21build with and without the building: only s21_levels.carpatch may differ; then check_patch2.py
+  Block: check_block.py <zft> og_bs3blk06 -12 0  (drawn = GTA IV = solid, neighbours, trees; the numbers are the shift from the log)
+  Block: check_boxes.py <zft>  (backup boxes hidden; only 103 and 105 may stick out)   view_block.py <zft> <png> <eye> <look> [zoom]
+  check_tree.py's last part only works on two files of the same size.   The loader does nothing if no car is in the mods folder.
+  Game and launcher must be closed before installing.
+
+RULE
+  Share the program empty. Never share it with Rockstar's map or game files (that includes research\stock and the test folders).
+
+CAYO PERICO - 30 Dec 2026: BUILT, as its own map (not joined to Los Santos, the user wished it so). STATE: see the last line of this part
+  THE USER WANTS: the island and the inside of its building (El Rubio's compound). Also: keep the Map Maker, interiors out of GTA V mods may come later.
+  FILES: GTA V's pack mpheist4 (update/x64/dlcpacks/mpheist4; the island is under levels/gta5/mph4_island in its dlc1.rpf, according to a mod page). THE WHOLE dlcpacks FOLDER IS GONE from the user's GTA V (40 of 129 GB left, folder last changed 27 Dec 17:30). Not on C:, D: or E:. Nothing named h4_ in <GTA5EXPORT>.
+  THE EXPORT: ls18/survey.py ls18/miss.py ls18/tex.py ls18/rooms.py. Island: GTA V x 3877..5619, y -5956..-4289 (land), 44,096 placements. In it: terrain, mansion, dock, airstrip, beach, towers, all solid shapes, and the rooms: office (h4_dlc_int_04), vault (03), three lockups (05), airstrip hangar. The second copies "(1)" are all equal to the first.
+    MISSING: every h4_prop_ file (palms, banana trees, mangroves, rocks, chairs, gates, gold): 198 kinds, 27,866 places, plus 41 kinds in the rooms. Names found with ls18/Name.exe (named.txt, named2.txt, r_named.txt). Asked for on 30 Dec: search h4_prop, h4_p_, v_ind_cs_, p_cs_coke.
+    PROPS CAME 30 Dec: 57 kinds in about 300 places left without a model, all small.
+    GROUND: all its models are there (1,302 kinds in h4_mph4_terrain_metadata_*.ytyp), but nothing places them: ls18/unplaced.py. The lists must be h4_islandx_terrain_01.ymap .. (the solid shapes h4_islandx_terrain_NN_M.ybn are named after them). Asked for on 30 Dec, to <GTA5EXPORT>/cayo_terrain. The exported .rpf files are locked, not to be opened by us.
+    NOT WANTED: yachts, submarine, dlc_int_02 (music club), sea mines, party states (h4_beach_party, h4_beach_props_party), h4_ch2_mansion_final, gate_broken; one of each open / closed pair.
+  FIRST PLACE THOUGHT OF, NOT USED: open sea south of Los Santos, x -14300..-11300, y -8200..-4100 (free of GTA 6 land).
+  BUDGET: 389 free. The north took 33 files per square km; guess for the island 100 to 200 files (size from memory, count again with the real files). slots.sh refuses below 300 free: that reserve is ours, the limit is 4,097.
+  PLACE: world = GTA V + (-2100, +12800, 0): the empty sea off the east coast, x 1578..3882, y 6540..8650. GTA 6 has nothing there, not even sea bed; inside the pause map; the killing edge in the east begins past x 4200.
+  GO THERE: menu v293 > Teleport > Go to Cayo Perico (airstrip, 2340 8300 3.2) / Go to Cayo Perico Mansion (2885 7100 18.86).
+  FILES: ls18 (recipe head.txt, squares.txt, pieces.txt), pieces ls18_jaa..jbg, rooms ls18_jrl jro jrv, far view ls18k, joined in cy/install, script cy/scripts/lckmap_cayo.luau. In the game: mods/stream/lckmap_cayo + scripts/lckmap_cayo.luau ("[LCK Cayo]" in vise.log). To undo: delete those two.
+  MAKE AGAIN: python ls18/gen.py -> bash ls18/build.sh [pieces] -> bash ls18/rooms.sh -> bash ls18/join.sh -> python ls18/sky.py 1 -> EXPORT5=<GTA5EXPORT> bash research/city5.sh ls18k $(cat ls18k/box.txt) -2100 12800 0 -> bash ls18/join.sh. Bundles are in research/bundles_by_piece.txt.
+  TESTS: python research/check_own.py cy/install | bash research/rayls.sh cy/install | drive.exe ls18/drives.txt (7) | python ls18/mkfall.py + bash ls18/fall.sh (13 windows) | python ls18/test_cy.py cy/scripts/lckmap_cayo.luau cy/t_real.luau real, run at play.luau.org (30 ok) | then bash ls18/install.sh.
+  ROOMS, all six walkable (research/walk.py): lockups 1-3 (tile rl), office (ro), vault (rv: stairs up to the courtyard), hangar. Doors: "open" lines in ls18/head.txt; shut stay the office safe and the lift.
+  LEARNED: GTA V's helper copies (..light_proxy, ..water_ref_proxy, ..shadow_proxy, ..vfx_proxy, _fur) are SOLID and seen here: always in "without". The water box closed the whole vault. / After "inside" changes rebuild ALL pieces: a neighbour piece still held the shut doors.
+  LEFT OUT: yachts, submarine, music club, sea mines, party, bushes, all leaves: palms are bare trunks (no leaves, as in Los Santos). On the pause map: see the seventh part (minimap7).
+  STATE: INSTALLED 30 Dec 2026, 03:09: 138 model files (120 tiles, 18 far blocks), all maps together 3,846 of 4,097 = 251 free. Tests: 138 tiles good, 7 of 7 drives, 13 walking windows without a hole on land, 6 rooms walkable, loading test 30 of 30. NOT TRIED IN THE GAME YET.
+
+MAP, FOURTH PART (Dec 29): NORTH YANKTON, THE MAP MOVED WEST, NAMES     folder minimap4, install: minimap4\INSTALL.ps1 (-Undo: all out, -UndoMove: only the map back to its place). 95 files. User in game, Dec 29: "all worked smooth"; the names were under the map (all at z 30): fixed in the fifth part.
+  YANKTON: 19 squares (7 terrain, 6 routes, 6 buildings) -> mods\stream\lckmap_minimap_yankton. The menu's map_tiles_tick (v284+) picks them up. New kinds: railway key 0x8bbceaa3 code 0x1e002d1e (routes_std), house blocks key 0xa02634f4 code 0x500 (buildings_std, 3D, walls with sideways normals).
+    MAKE AGAIN / NEXT MAP, in research\minimap: scan5.py <export> <pkl> x0 x1 y0 y1 dx dy dz -> solid5.py -> trace5.py <settings.py> (minimap4\yankton.py is the model) -> mktile5.py <mesh.pkl> <out> -> chktile5.py <out> <mesh.pkl>. Run the last two in a folder that holds mm\raw (= research\stock\minimap_raw).
+  THE GAME'S MAP HAS A FIXED PLACE: platform:/data/ui/loose/map/data/map_data (openrage: data.rpf/data/ui/loose/map/data/map_data.#mt): 24 rows x 21 columns of 1024 m, corner (-14336, 13312), column 14 = e01. Los Santos goes to x -15629: past the edge.
+    mvmap5.py <map_data.#mt> <out> 2 moves it 2 squares west: x -16384 .. 5120. Same size on purpose (504 squares), so no list in the game grows. 10 numbers change (4 corners, 6 layers) + the checksum (CHKS: joaat, start 0x3fac7125, signed bytes, its own 8 bytes as 0).
+    It goes to bin\mods\platform\data\ui\loose\map\data\map_data.zmt (vise-vfs loose file; vise.log must say "1 loose override"). 48 sea squares for w15 / w16. Lost: x 5120..7168, only sea in the stock map.
+    The fog of the map (fog_data) covers x -12288..4096, y -8192..10240 only and is left alone (it is in the saved game). How the map looks west of that is NOT KNOWN yet.
+  WHERE THE PAUSE MAP LOOKS: MAP::_SET_PAUSEMAP_COORDS_WITH_RADIUS (0xB8D738A41F77B3E7, "v3,f32,b->": middle, radius in m, BOOL) and MAP::_CLEAR_PAUSEMAP_COORDS (0xBFD357D58360B320). Read in the exe: kept at the radar object +0x470 / +0x480 / +0x485, used when the pause map opens, cleared by the game when it closes. It moves the view, not the edges.
+  NAMES: scripts\lckmap_blips.luau + 26 icons, made by research\mkblips.py (places) from research\lckmap_blips.src.luau (code), tested by research\test_blips.py (23 of 23, 8 planted faults). 72 names. Yankton from the models, Los Santos = GTA V + (-12200, 2000), Liberty City = GTA IV's list of districts (common\data\info.zon), put on the nearest street of the port.
+    Ctrl+Alt+M: pause map opens on Los Santos / Liberty City / North Yankton / normal. Ctrl+Alt+B: names off / on. Log: "[LCK Names]".
+  Land, roads and houses of Los Santos: see the fifth part.
+  HELICOPTERS (user, Dec 29): Valkyrie and Maverick stood still at Paleto Bay (-13007 7870 6). Both had all 19 protections of Vehicle godmode (v290) and stood in the kill zone. Which of the two it is: not known. Test: the same with Vehicle godmode off.
+
+MAP, FIFTH PART (Dec 29): LOS SANTOS ON THE MAP, NAMES AT STREET HEIGHT, MENU v291     folder minimap5, install: minimap5\INSTALL.ps1 (-Undo). Needs minimap4 first. User in game, Dec 29: "its all working perfect".
+  LOS SANTOS: made from the export <GTA5EXPORT>, all of it at once. scan6.py <export> <work> dx dy dz [only names that match] (68 s; triangles per 1024 m square, 3 GB in minimap5\work\sq, may be deleted) -> trace6.py <work> [square ...] (2 min on 7 cores, each square with 192 m of its neighbours; pre.png = picture) -> mktile5.py -> chktile5.py.
+    What a model is: function cls in trace6.py, by its name and first picture. fwy_ and im_freeway_road = motorway (key aplus), other road models = street (ab), track models = track (cd), railtracks = rail. sm_ is the beach district (Del Perro), NOT an add-on. "shadoff" = real ground, "shadprox" = not. Hills with odd names: by picture (HILL).
+    CHECKS: landcheck.py <work> <spots.bin> compares the drawn land with the spots one can stand on; bigblocks.py lists hills taken for houses.
+    197 files (74 terrain, 63 routes, 60 buildings), 37 MB, 0 faults. GTA VI HAS LAND OF ITS OWN on 8 of these squares (w09 / w10, islets off the east coast): there mktile5.py puts the game's shapes first, unchanged, and ours after them (10 files, proven way: Liberty's first map). THESE 10 FILES HOLD ROCKSTAR'S SHAPES: never share minimap5\santos.
+    ALAMO SEA: its bed is solid and dry in our game (z 1.5 .. 30), the map shows it as water on purpose, as in GTA V.
+  NAMES: every place of Los Santos and Yankton has its own height now: research\place_spots.txt, made by research\spots.py <own tiles> <places name|x|y|height wanted> (nearest open, level ground). mkblips.py puts the mark 1 m above it. The game shows a sign with an arrow down when a mark is below you, up when above.
+    research\heights.py <own tiles> <own.txt> <places name|x|y> = all surfaces at a place.
+  SAFE SPOTS: research\standgrid.py <own tiles> <out.bin> [24] = one open, level spot in each 24 m square (Los Santos 58,281 in 166 s, Yankton 3,793 in 4 s): used by the menu for marks (v291).
+
+MAP, SIXTH PART (Dec 29): LIBERTY CITY IN 3D, THE PAUSE MAP SCROLLS EVERYWHERE, MENU v292     folder minimap6, install: minimap6\INSTALL.ps1 (-Undo). Needs minimap5 first. In the game since Dec 29: the map scrolled farther, "80 percent" of Los Santos (user, Dec 30).
+  LIBERTY 3D: 17 files buildings_std -> mods\stream\lckmap_minimap_liberty3d. 1,203 buildings with towers on top of them. s06w02 is joined with the game's own square: NEVER SHARE.
+    MAKE AGAIN, in research\minimap: scan7.exe <GTA IV> <export> <work> (scan7.cs with source\MapCore.cs Gta4.cs Gta5.cs; 10 s) -> trace7.py <work> [mesh.bin of trace.cs, for the picture] (30 s) -> mktile5.py -> chktile5.py.
+    What counts as a building: function cls in trace7.py, by name and picture. what7.py <work> px py r = which models lie at a spot of blocks.png. trace6.TOWERS = boxes on top of boxes (off for Los Santos; checked: with it off the shapes are the same as before).
+  SCROLL LIMIT: the pause map's camera (rva 0x22c76a0) has two: the drawn map's edge (0x22c79c0) and a box at 0x91c1ba0 / 0x91c1bb0 that the game fills in once from "water_gps" (0xf925e1). Menu v292 widens the box (MAP_PAN 0 = not).
+    PROVEN by the log of Dec 30: the box was x -12286 .. 5118, y -9854 .. 13182. The rest of the way: the seventh part. Before, the note said: lckmodz-actions-log.txt says "pause map: the game's box ...; the drawn map ...": the one that ends near -12288 is the culprit.
+  BUTTONS: Map / Radar page, "Pause map: Los Santos / Liberty City / North Yankton / where I am" (1831..1834).
+  CHECKED: 17 of 17 tiles, 0 faults; 1,387 roofs, none cut wrong; installer tried on a practice folder (refuses without minimap5, twice = same, undo = as before). chktile5.py is stricter now: every triangle against its source (before, one corner 126 m off passed); Los Santos' 197 tiles pass it too.
+  SOLVED: helicopters did not take off at the top of the Los Santos map; not since the map was moved (user, Dec 30).
+
+MAP, SEVENTH PART (Dec 30): CAYO PERICO ON THE MAP, THE VIEW GOES TO THE EDGE, MENU v294     folder minimap7, install: minimap7\INSTALL.ps1 (-Undo). 55 files. In the game since Dec 30: the log says the edge is open, and a mark at the mansion was found.
+  CAYO: 20 files (8 terrain, 7 routes, 5 buildings) -> mods\stream\lckmap_minimap_cayo. No square of the game's own is joined.
+    MAKE AGAIN: scan8.py <work> (loads the island with ls18/lay.py; 3 s) -> trace8.py <work> (20 s; rules = function cls) -> mktile5.py -> chktile5.py. landcheck8.py: 1,939 spots one can stand on, none on drawn water.
+  NAMES: 8 more (80 in all, 33 icons), Ctrl+Alt+M shows Cayo Perico after North Yankton. test_blips.py: 24 of 24.
+  EDGE: the middle of the view stayed half a screen inside the drawn map's edge (x -16384). Menu v294 changes one instruction of the camera (rva 0x22c7766, vminps -> vxorps). research/edge_test.py runs the game's own function with and without it: with it every place of the four maps can be the middle, at every zoom.
+  MARKS: anywhere on Cayo Perico too (lckmodz-cayo-spots.bin, standgrid.py).
