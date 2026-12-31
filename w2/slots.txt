@@ -1,0 +1,8 @@
+# w2: the Broker safehouse (GTA IV + 364 -6848 115). Words: see MapCity.cs Make
+picture 1024 400
+light 1e9 0
+spread 6 999999999
+indoors shitholesave
+open CJ_INT_DOOR_10 -88
+open CJ_EXT_DOOR_17 -88
+own lcki_00 1254.000 -7347.500 131.500 1240 -7362 1266 -7335
